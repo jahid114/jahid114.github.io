@@ -5,7 +5,6 @@ const skillCategories = [
   {
     icon: Code2,
     title: "Languages & Frameworks",
-    color: "from-primary to-chart-2",
     skills: [
       { name: "Java", level: 90 },
       { name: "TypeScript", level: 85 },
@@ -20,7 +19,6 @@ const skillCategories = [
   {
     icon: Database,
     title: "Databases",
-    color: "from-chart-2 to-primary",
     skills: [
       { name: "PostgreSQL", level: 90 },
       { name: "MySQL", level: 85 },
@@ -31,7 +29,6 @@ const skillCategories = [
   {
     icon: Settings,
     title: "DevOps & Tools",
-    color: "from-primary to-chart-1",
     skills: [
       { name: "Docker", level: 80 },
       { name: "Linux", level: 85 },
@@ -44,7 +41,6 @@ const skillCategories = [
   {
     icon: Cloud,
     title: "Architecture & Design",
-    color: "from-chart-1 to-chart-2",
     skills: [
       { name: "REST APIs", level: 90 },
       { name: "System Design", level: 75 },
@@ -81,7 +77,7 @@ const Skills = () => {
               className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className={`p-3 rounded-xl bg-gradient-to-br ${category.color} group-hover:scale-110 transition-transform duration-300`}>
+                <div className="p-3 rounded-xl bg-primary group-hover:scale-110 transition-transform duration-300">
                   <category.icon className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <h3 className="font-semibold text-xl text-foreground">{category.title}</h3>
@@ -95,7 +91,7 @@ const Skills = () => {
                     </div>
                     <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
                       <div
-                        className={`h-full bg-gradient-to-r ${category.color} rounded-full transition-all duration-700 ease-out`}
+                        className="h-full bg-primary rounded-full transition-all duration-700 ease-out"
                         style={{ width: `${skill.level}%` }}
                       />
                     </div>
