@@ -90,9 +90,8 @@ const Skills = () => {
               <div className="space-y-4">
                 {category.skills.map((skill, i) => (
                   <div key={i} className="group/skill">
-                    <div className="flex justify-between text-sm mb-2">
+                    <div className="text-sm mb-2">
                       <span className="text-foreground font-medium group-hover/skill:text-primary transition-colors">{skill.name}</span>
-                      <span className="text-muted-foreground">{skill.level}%</span>
                     </div>
                     <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
                       <div

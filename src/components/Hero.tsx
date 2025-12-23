@@ -1,4 +1,4 @@
-import { ArrowDown, Sparkles } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
 
@@ -26,12 +26,6 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center">
         <div className="opacity-0 animate-fade-in">
-          {/* Badge */}
-          <span className="inline-flex items-center gap-2 px-4 py-2 mb-8 text-sm font-mono text-primary bg-primary/10 rounded-full border border-primary/30 backdrop-blur-sm animate-pulse-glow">
-            <Sparkles className="w-4 h-4" />
-            Open to Senior Positions
-          </span>
-
           {/* Name with gradient */}
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-6 leading-tight">
             <span className="gradient-text">MD Zanea Alam</span>
