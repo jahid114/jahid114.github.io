@@ -26,6 +26,22 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 text-center">
         <div className="opacity-0 animate-fade-in">
+          {/* Profile Photo */}
+          <div className="mb-8 flex justify-center">
+            <div className="relative">
+              <div className="w-32 h-32 md:w-40 md:h-40 rounded-full bg-gradient-to-br from-primary to-chart-2 p-1">
+                <div className="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
+                  <img 
+                    src="/placeholder.svg" 
+                    alt="MD Zanea Alam Jahid - Software Engineer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <div className="absolute inset-0 rounded-full bg-primary/20 blur-xl -z-10 animate-pulse" />
+            </div>
+          </div>
+
           {/* Name with gradient */}
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-6 leading-tight">
             <span className="gradient-text">MD Zanea Alam</span>
