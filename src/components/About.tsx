@@ -7,19 +7,16 @@ const About = () => {
       icon: Target,
       title: "Problem Solver",
       description: "Building efficient solutions for complex business challenges",
-      gradient: "from-primary to-chart-2",
     },
     {
       icon: TrendingUp,
       title: "System Design",
       description: "Designing distributed systems and scalable architecture patterns",
-      gradient: "from-chart-2 to-primary",
     },
     {
       icon: Server,
       title: "DevOps & Cloud",
       description: "Working with Docker, Linux administration, and cloud-native deployments",
-      gradient: "from-primary to-chart-1",
     },
   ];
 
@@ -81,7 +78,7 @@ const About = () => {
                 className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
               >
                 <div className="flex items-start gap-5">
-                  <div className={`p-4 rounded-2xl bg-gradient-to-br ${item.gradient} opacity-90 group-hover:opacity-100 transition-opacity`}>
+                  <div className="p-4 rounded-2xl bg-primary opacity-90 group-hover:opacity-100 transition-opacity">
                     <item.icon className="w-6 h-6 text-primary-foreground" />
                   </div>
                   <div>
