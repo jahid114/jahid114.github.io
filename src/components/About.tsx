@@ -5,20 +5,20 @@ const About = () => {
   const highlights = [
     {
       icon: Target,
-      title: "Senior Role Focus",
-      description: "Actively pursuing senior engineering positions with leadership responsibilities",
+      title: "Problem Solver",
+      description: "Building efficient solutions for complex business challenges",
       gradient: "from-primary to-chart-2",
     },
     {
       icon: TrendingUp,
       title: "System Design",
-      description: "Deepening expertise in distributed systems and scalable architecture patterns",
+      description: "Designing distributed systems and scalable architecture patterns",
       gradient: "from-chart-2 to-primary",
     },
     {
       icon: Server,
       title: "DevOps & Cloud",
-      description: "Expanding skills in Docker, Linux administration, and cloud-native deployments",
+      description: "Working with Docker, Linux administration, and cloud-native deployments",
       gradient: "from-primary to-chart-1",
     },
   ];
