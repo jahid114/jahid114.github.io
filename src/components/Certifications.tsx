@@ -6,19 +6,16 @@ const certifications = [
     title: "Java Spring Framework 6 with Spring Boot 3",
     issuer: "Udemy",
     description: "Comprehensive course covering Java, Spring 6, Spring Boot 3, JDBC, JPA, Security, Docker and Microservices",
-    gradient: "from-primary to-chart-2",
   },
   {
     title: "JavaScript (Basic)",
     issuer: "HackerRank",
     description: "Functions, Currying, Hoisting, Scope, Inheritance, Events and Error Handling",
-    gradient: "from-chart-2 to-primary",
   },
   {
     title: "Python (Basic)",
     issuer: "HackerRank",
     description: "Scalar Types, Operators, Control Flow, Strings, Collections, Modularity, Objects and Classes",
-    gradient: "from-primary to-chart-1",
   },
 ];
 
@@ -46,7 +43,7 @@ const Certifications = () => {
               className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
             >
               <div className="flex items-center gap-3 mb-4">
-                <div className={`p-3 rounded-xl bg-gradient-to-br ${cert.gradient} group-hover:scale-110 transition-transform duration-300`}>
+                <div className="p-3 rounded-xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
                   <Award className="w-5 h-5 text-primary-foreground" />
                 </div>
                 <span className="text-sm font-semibold text-primary">{cert.issuer}</span>
