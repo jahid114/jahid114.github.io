@@ -78,7 +78,7 @@ const About = () => {
                 className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
               >
                 <div className="flex items-start gap-5">
-                  <div className="p-4 rounded-2xl bg-primary opacity-90 group-hover:opacity-100 transition-opacity">
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
                     <item.icon className="w-6 h-6 text-primary-foreground" />
                   </div>
                   <div>
