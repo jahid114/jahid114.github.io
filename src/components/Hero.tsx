@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
+import profilePhoto from "@/assets/profile-photo.jpg";
 
 const Hero = () => {
   return (
@@ -35,7 +36,7 @@ const Hero = () => {
                 <div className="w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full bg-gradient-to-br from-primary to-chart-2 p-1.5">
                   <div className="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
                     <img 
-                      src="/placeholder.svg" 
+                      src={profilePhoto} 
                       alt="MD Zanea Alam Jahid - Software Engineer"
                       className="w-full h-full object-cover"
                     />
