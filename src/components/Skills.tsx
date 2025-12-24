@@ -5,48 +5,22 @@ const skillCategories = [
   {
     icon: Code2,
     title: "Languages & Frameworks",
-    skills: [
-      { name: "Java", level: 90 },
-      { name: "TypeScript", level: 85 },
-      { name: "JavaScript", level: 90 },
-      { name: "Python", level: 70 },
-      { name: "Spring Boot", level: 90 },
-      { name: "React", level: 85 },
-      { name: "Next.js", level: 75 },
-      { name: "Express/NestJS", level: 80 },
-    ],
+    skills: ["Java", "TypeScript", "JavaScript", "Python", "Spring Boot", "React", "Next.js", "Express", "NestJS"],
   },
   {
     icon: Database,
     title: "Databases",
-    skills: [
-      { name: "PostgreSQL", level: 90 },
-      { name: "MySQL", level: 85 },
-      { name: "MongoDB", level: 75 },
-      { name: "ElasticSearch", level: 80 },
-    ],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "ElasticSearch", "Redis"],
   },
   {
     icon: Settings,
     title: "DevOps & Tools",
-    skills: [
-      { name: "Docker", level: 80 },
-      { name: "Linux", level: 85 },
-      { name: "Git/GitHub", level: 90 },
-      { name: "Coolify", level: 75 },
-      { name: "MinIO", level: 70 },
-      { name: "Jira", level: 85 },
-    ],
+    skills: ["Docker", "Linux", "Git", "GitHub", "Coolify", "MinIO", "Jira", "CI/CD"],
   },
   {
     icon: Cloud,
     title: "Architecture & Design",
-    skills: [
-      { name: "REST APIs", level: 90 },
-      { name: "System Design", level: 75 },
-      { name: "Microservices", level: 70 },
-      { name: "Database Design", level: 85 },
-    ],
+    skills: ["REST APIs", "System Design", "Microservices", "Database Design", "Clean Architecture"],
   },
 ];
 
@@ -83,19 +57,14 @@ const Skills = () => {
                 <h3 className="font-semibold text-xl text-foreground">{category.title}</h3>
               </div>
 
-              <div className="space-y-4">
+              <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, i) => (
-                  <div key={i} className="group/skill">
-                    <div className="text-sm mb-2">
-                      <span className="text-foreground font-medium group-hover/skill:text-primary transition-colors">{skill.name}</span>
-                    </div>
-                    <div className="h-2 bg-muted/50 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-primary rounded-full transition-all duration-700 ease-out"
-                        style={{ width: `${skill.level}%` }}
-                      />
-                    </div>
-                  </div>
+                  <span
+                    key={i}
+                    className="px-4 py-2 text-sm font-medium rounded-full bg-primary/10 text-foreground border border-primary/20 hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105 transition-all duration-300 cursor-default"
+                  >
+                    {skill}
+                  </span>
                 ))}
               </div>
             </Card>
