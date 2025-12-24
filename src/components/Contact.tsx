@@ -29,7 +29,7 @@ const Contact = () => {
             <div className="space-y-5">
               <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
                 <div className="flex items-center gap-5">
-                  <div className="p-4 bg-primary rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
                     <Mail className="w-6 h-6 text-primary-foreground" />
                   </div>
                   <div>
@@ -46,7 +46,7 @@ const Contact = () => {
 
               <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
                 <div className="flex items-center gap-5">
-                  <div className="p-4 bg-primary rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
                     <Phone className="w-6 h-6 text-primary-foreground" />
                   </div>
                   <div>
@@ -63,7 +63,7 @@ const Contact = () => {
 
               <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
                 <div className="flex items-center gap-5">
-                  <div className="p-4 bg-primary rounded-2xl group-hover:scale-110 transition-transform duration-300">
+                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
                     <MapPin className="w-6 h-6 text-primary-foreground" />
                   </div>
                   <div>

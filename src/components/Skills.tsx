@@ -77,7 +77,7 @@ const Skills = () => {
               className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
             >
               <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 rounded-xl bg-primary group-hover:scale-110 transition-transform duration-300">
+                <div className="p-3 rounded-xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
                   <category.icon className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <h3 className="font-semibold text-xl text-foreground">{category.title}</h3>
