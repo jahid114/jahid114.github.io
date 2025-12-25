@@ -73,8 +73,8 @@ const experiences = [
 ];
 
 const Experience = () => {
-  // Reverse experiences so oldest is at bottom (start of journey)
-  const journeyExperiences = [...experiences].reverse();
+  // Keep experiences in order: newest at top, oldest at bottom (journey started)
+  const journeyExperiences = experiences;
 
   return (
     <section id="experience" className="py-24 bg-background relative overflow-hidden">
