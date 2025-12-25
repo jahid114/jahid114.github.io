@@ -32,18 +32,18 @@ const Hero = () => {
             
             {/* Left Side - Profile Photo */}
             <div className="flex-shrink-0 relative">
-              {/* Gradient glow behind the image */}
-              <div className="absolute -inset-4 bg-gradient-to-br from-primary/30 via-chart-2/20 to-transparent rounded-3xl blur-2xl" />
+              {/* Subtle gradient glow behind the image */}
+              <div className="absolute -inset-4 bg-gradient-to-br from-primary/15 via-chart-2/10 to-transparent rounded-3xl blur-2xl" />
               
               {/* Profile image with gradient mask for blending */}
-              <div className="relative w-64 h-72 md:w-80 md:h-96 lg:w-96 lg:h-[28rem]">
+              <div className="relative w-52 h-60 md:w-64 md:h-80 lg:w-72 lg:h-[22rem]">
                 <img 
                   src={profilePhoto} 
                   alt="MD Zanea Alam Jahid - Software Engineer"
-                  className="w-full h-full object-contain drop-shadow-2xl"
+                  className="w-full h-full object-contain drop-shadow-lg"
                   style={{
-                    maskImage: 'linear-gradient(to bottom, black 0%, black 50%, transparent 95%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 50%, transparent 95%)'
+                    maskImage: 'linear-gradient(to bottom, black 0%, black 60%, transparent 95%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 60%, transparent 95%)'
                   }}
                 />
               </div>
