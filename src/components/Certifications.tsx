@@ -21,7 +21,7 @@ const certifications = [
 
 const Certifications = () => {
   return (
-    <section className="py-20 bg-card relative overflow-hidden">
+    <section className="py-24 bg-card relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-mesh opacity-20" />
       
@@ -31,9 +31,12 @@ const Certifications = () => {
             <GraduationCap className="w-3 h-3" />
             Certifications
           </span>
-          <h2 className="text-2xl md:text-4xl font-serif font-bold text-foreground mt-2">
+          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-2">
             Continuous <span className="gradient-text">Learning</span>
           </h2>
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+            Committed to staying current with industry best practices
+          </p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
@@ -48,10 +51,10 @@ const Certifications = () => {
                 </div>
                 <span className="text-sm font-semibold text-primary">{cert.issuer}</span>
               </div>
-              <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+              <h3 className="font-semibold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
                 {cert.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{cert.description}</p>
+              <p className="text-muted-foreground leading-relaxed">{cert.description}</p>
             </Card>
           ))}
         </div>
