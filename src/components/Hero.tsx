@@ -1,7 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
-import profilePhoto from "@/assets/profile-photo.svg";
+import profilePhoto from "@/assets/profile-photo.jpg";
 
 const Hero = () => {
   return (
