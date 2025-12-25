@@ -99,7 +99,7 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  <h3 className="font-bold text-2xl text-foreground mb-3 group-hover:text-primary transition-colors">
+                  <h3 className="font-bold text-xl text-foreground mb-3 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
                   <p className="text-muted-foreground leading-relaxed mb-6">
@@ -140,10 +140,10 @@ const Projects = () => {
                     <Github className="w-5 h-5" />
                   </a>
                 </div>
-                <h3 className="font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
+                <h3 className="font-semibold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+                <p className="text-muted-foreground mb-4 line-clamp-2">
                   {project.description}
                 </p>
                 <div className="flex flex-wrap gap-1.5">

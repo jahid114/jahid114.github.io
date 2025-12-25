@@ -39,13 +39,13 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           {/* Bio Section */}
           <div className="space-y-6">
-            <p className="text-muted-foreground text-lg leading-relaxed text-justify">
+            <p className="text-muted-foreground leading-relaxed text-justify">
               I'm a Software Engineer with over{" "}
               <span className="text-foreground font-semibold">3 years of experience</span> building enterprise-grade
               applications. Currently working at All Generation Tech developing solutions for major insurance companies,
               while also mentoring junior engineers and architecting systems at Digiden IT.
             </p>
-            <p className="text-muted-foreground text-lg leading-relaxed text-justify">
+            <p className="text-muted-foreground leading-relaxed text-justify">
               My journey spans from building full-stack applications to designing complex backend systems using Java
               Spring Boot and React. I'm particularly passionate about creating scalable architectures and am actively
               expanding my expertise in <span className="text-primary font-semibold">System Design</span> and{" "}
@@ -85,7 +85,7 @@ const About = () => {
                     <h3 className="font-semibold text-lg text-foreground mb-1 group-hover:text-primary transition-colors">
                       {item.title}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{item.description}</p>
+                    <p className="text-muted-foreground leading-relaxed">{item.description}</p>
                   </div>
                 </div>
               </Card>

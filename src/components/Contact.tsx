@@ -81,7 +81,7 @@ const Contact = () => {
               <div className="absolute bottom-0 left-0 w-32 h-32 bg-chart-2/10 rounded-full blur-2xl" />
               
               <div className="relative z-10">
-                <h3 className="text-2xl font-bold text-foreground mb-4">
+                <h3 className="text-xl font-bold text-foreground mb-4">
                   Ready to Connect?
                 </h3>
                 <p className="text-muted-foreground mb-8 leading-relaxed">
