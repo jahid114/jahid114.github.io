@@ -42,12 +42,10 @@ const Hero = () => {
                   alt="MD Zanea Alam Jahid - Software Engineer"
                   className="w-full h-full object-contain drop-shadow-2xl"
                   style={{
-                    maskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)'
+                    maskImage: 'linear-gradient(to bottom, black 0%, black 50%, transparent 95%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 50%, transparent 95%)'
                   }}
                 />
-                {/* Subtle bottom gradient overlay */}
-                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background via-background/50 to-transparent pointer-events-none" />
               </div>
             </div>
 
