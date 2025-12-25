@@ -96,7 +96,7 @@ const Experience = () => {
           <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-2">
             Professional <span className="gradient-text">Journey</span>
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-md mx-auto">
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
             A path of continuous growth and learning
           </p>
         </div>
