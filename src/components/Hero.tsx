@@ -1,7 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
-import profilePhoto from "@/assets/profile-photo.jpg";
+import profilePhoto from "@/assets/profile-photo.svg";
 
 const Hero = () => {
   return (
@@ -31,18 +31,23 @@ const Hero = () => {
           <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
             
             {/* Left Side - Profile Photo */}
-            <div className="flex-shrink-0">
-              <div className="relative">
-                <div className="w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full bg-gradient-to-br from-primary to-chart-2 p-1.5">
-                  <div className="w-full h-full rounded-full bg-background flex items-center justify-center overflow-hidden">
-                    <img 
-                      src={profilePhoto} 
-                      alt="MD Zanea Alam Jahid - Software Engineer"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-                <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl -z-10 animate-pulse" />
+            <div className="flex-shrink-0 relative">
+              {/* Gradient glow behind the image */}
+              <div className="absolute -inset-4 bg-gradient-to-br from-primary/30 via-chart-2/20 to-transparent rounded-3xl blur-2xl" />
+              
+              {/* Profile image with gradient mask for blending */}
+              <div className="relative w-64 h-72 md:w-80 md:h-96 lg:w-96 lg:h-[28rem]">
+                <img 
+                  src={profilePhoto} 
+                  alt="MD Zanea Alam Jahid - Software Engineer"
+                  className="w-full h-full object-contain drop-shadow-2xl"
+                  style={{
+                    maskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)',
+                    WebkitMaskImage: 'linear-gradient(to bottom, black 70%, transparent 100%)'
+                  }}
+                />
+                {/* Subtle bottom gradient overlay */}
+                <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background via-background/50 to-transparent pointer-events-none" />
               </div>
             </div>
 
