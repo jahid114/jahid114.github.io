@@ -1,4 +1,4 @@
-import { Briefcase, Calendar, MapPin, ArrowRight, Flag, Milestone } from "lucide-react";
+import { Briefcase, Calendar, MapPin, ArrowRight, Rocket } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -73,7 +73,6 @@ const experiences = [
 ];
 
 const Experience = () => {
-  // Keep experiences in order: newest at top, oldest at bottom (journey started)
   const journeyExperiences = experiences;
 
   return (
@@ -81,11 +80,6 @@ const Experience = () => {
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-0 left-0 w-80 h-80 bg-chart-2/5 rounded-full blur-3xl" />
-      
-      {/* Decorative stars/destinations */}
-      <div className="absolute top-20 left-[20%] w-2 h-2 bg-primary/40 rounded-full animate-pulse" />
-      <div className="absolute top-32 right-[25%] w-1.5 h-1.5 bg-chart-2/50 rounded-full animate-pulse" style={{ animationDelay: '0.5s' }} />
-      <div className="absolute top-48 left-[35%] w-1 h-1 bg-primary/30 rounded-full animate-pulse" style={{ animationDelay: '1s' }} />
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
@@ -101,118 +95,91 @@ const Experience = () => {
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto">
-          {/* Future destination indicator */}
-          <div className="flex justify-center mb-8">
+        {/* Journey Path - Cards as stations */}
+        <div className="max-w-4xl mx-auto relative">
+          {/* Future destination at top */}
+          <div className="flex justify-center mb-6">
             <div className="relative">
               <div className="absolute -inset-4 bg-gradient-to-br from-primary/20 via-chart-2/10 to-transparent rounded-full blur-xl animate-pulse" />
               <div className="relative flex items-center gap-3 px-6 py-3 bg-card border border-primary/30 rounded-full">
-                <div className="w-3 h-3 bg-primary rounded-full animate-pulse" />
+                <Rocket className="w-4 h-4 text-primary" />
                 <span className="text-sm font-medium text-foreground">Future Goals</span>
                 <ArrowRight className="w-4 h-4 text-primary" />
               </div>
             </div>
           </div>
 
-          {/* Journey Path */}
-          <div className="relative">
-            {/* Winding path SVG */}
-            <svg 
-              className="absolute left-1/2 -translate-x-1/2 top-0 h-full w-32 md:w-48" 
-              preserveAspectRatio="none"
-              viewBox="0 0 100 100"
-              style={{ height: `${journeyExperiences.length * 280}px` }}
-            >
-              <defs>
-                <linearGradient id="pathGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
-                  <stop offset="50%" stopColor="hsl(var(--chart-2))" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.2" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M 50 0 
-                   Q 80 10, 50 20 
-                   Q 20 30, 50 40 
-                   Q 80 50, 50 60 
-                   Q 20 70, 50 80 
-                   Q 80 90, 50 100"
-                fill="none"
-                stroke="url(#pathGradient)"
-                strokeWidth="2"
-                strokeDasharray="4 2"
-                className="opacity-60"
-              />
-            </svg>
+          {/* Connecting line from future to first card */}
+          <div className="flex justify-center">
+            <div className="w-0.5 h-8 bg-gradient-to-b from-primary/60 to-primary/30" />
+          </div>
 
-            {/* Experience milestones */}
+          {/* Experience cards as path stations */}
+          <div className="space-y-0">
             {journeyExperiences.map((exp, index) => {
-              const isLeft = index % 2 === 0;
-              const isFirst = index === 0; // Most recent (current)
+              const isLast = index === journeyExperiences.length - 1;
               
               return (
-                <div
-                  key={index}
-                  className="relative flex items-center mb-8 last:mb-0"
-                >
-                  {/* Left content */}
-                  <div className={`w-1/2 pr-8 md:pr-16 ${isLeft ? '' : 'invisible'}`}>
-                    {isLeft && (
-                      <Card className={`p-5 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border ml-auto max-w-md ${exp.current ? 'ring-1 ring-primary/20' : ''}`}>
+                <div key={index} className="relative">
+                  {/* Card with path entering and exiting */}
+                  <div className="relative">
+                    {/* Left path entry decoration */}
+                    <div className="absolute left-0 top-1/2 -translate-y-1/2 w-8 md:w-16 h-0.5 bg-gradient-to-r from-transparent via-primary/40 to-primary/60" />
+                    
+                    {/* Right path exit decoration */}
+                    <div className="absolute right-0 top-1/2 -translate-y-1/2 w-8 md:w-16 h-0.5 bg-gradient-to-l from-transparent via-chart-2/40 to-chart-2/60" />
+                    
+                    {/* Main card - the path goes through it */}
+                    <Card className={`
+                      relative mx-8 md:mx-16 p-6 
+                      bg-card border-2 
+                      ${exp.current 
+                        ? 'border-primary/50 shadow-lg shadow-primary/10' 
+                        : 'border-border hover:border-primary/30'
+                      }
+                      transition-all duration-300 hover:scale-[1.02]
+                      before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:-translate-x-full
+                      before:w-2 before:h-2 before:rounded-full before:bg-primary/60
+                      after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:translate-x-full
+                      after:w-2 after:h-2 after:rounded-full after:bg-chart-2/60
+                    `}>
+                      {/* Glowing path indicator on card edges */}
+                      <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary/60 via-primary/30 to-chart-2/60 rounded-l" />
+                      <div className="absolute right-0 top-0 bottom-0 w-1 bg-gradient-to-b from-chart-2/60 via-chart-2/30 to-primary/60 rounded-r" />
+                      
+                      {/* Card content */}
+                      <div className="pl-4">
                         <ExperienceCard exp={exp} />
-                      </Card>
-                    )}
+                      </div>
+                    </Card>
                   </div>
 
-                  {/* Center milestone marker */}
-                  <div className="absolute left-1/2 -translate-x-1/2 z-10">
-                    <div className={`relative ${isFirst ? 'scale-110' : ''}`}>
-                      {/* Glow effect for current positions */}
-                      {exp.current && (
-                        <div className="absolute -inset-3 bg-primary/20 rounded-full blur-md animate-pulse" />
-                      )}
-                      
-                      {/* Milestone circle */}
-                      <div className={`
-                        relative w-10 h-10 rounded-full border-4 border-background 
-                        flex items-center justify-center
-                        ${exp.current ? 'bg-primary shadow-lg shadow-primary/30' : 'bg-card border-primary/30'}
-                        transition-all duration-300 hover:scale-110
-                      `}>
-                        {exp.current ? (
-                          <Flag className="w-4 h-4 text-primary-foreground" />
-                        ) : (
-                          <div className="w-3 h-3 rounded-full bg-chart-2/60" />
-                        )}
-                      </div>
-
-                      {/* Year label */}
-                      <div className={`absolute ${isLeft ? '-right-16 md:-right-20' : '-left-16 md:-left-20'} top-1/2 -translate-y-1/2`}>
-                        <span className="text-xs font-mono text-muted-foreground whitespace-nowrap">
-                          {exp.period.split(' – ')[0].split(' ')[1] || exp.period.split(' – ')[0]}
-                        </span>
+                  {/* Connecting path to next card */}
+                  {!isLast && (
+                    <div className="flex justify-center py-2">
+                      <div className="relative">
+                        {/* Vertical connecting line */}
+                        <div className="w-0.5 h-10 bg-gradient-to-b from-primary/40 via-chart-2/50 to-primary/40" />
+                        
+                        {/* Decorative dots along the path */}
+                        <div className="absolute left-1/2 top-1/4 -translate-x-1/2 w-1 h-1 rounded-full bg-primary/50" />
+                        <div className="absolute left-1/2 top-3/4 -translate-x-1/2 w-1 h-1 rounded-full bg-chart-2/50" />
                       </div>
                     </div>
-                  </div>
-
-                  {/* Right content */}
-                  <div className={`w-1/2 pl-8 md:pl-16 ${!isLeft ? '' : 'invisible'}`}>
-                    {!isLeft && (
-                      <Card className={`p-5 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border max-w-md ${exp.current ? 'ring-1 ring-primary/20' : ''}`}>
-                        <ExperienceCard exp={exp} />
-                      </Card>
-                    )}
-                  </div>
+                  )}
                 </div>
               );
             })}
+          </div>
 
-            {/* Journey start indicator */}
-            <div className="flex justify-center mt-8">
-              <div className="flex items-center gap-2 px-4 py-2 bg-muted/50 rounded-full border border-border">
-                <Milestone className="w-4 h-4 text-muted-foreground" />
-                <span className="text-xs text-muted-foreground">Journey Started</span>
-              </div>
+          {/* Journey start indicator */}
+          <div className="flex justify-center mt-4">
+            <div className="w-0.5 h-8 bg-gradient-to-b from-primary/30 to-transparent" />
+          </div>
+          <div className="flex justify-center">
+            <div className="flex items-center gap-2 px-4 py-2 bg-muted/50 rounded-full border border-border">
+              <div className="w-2 h-2 rounded-full bg-chart-2/60" />
+              <span className="text-xs text-muted-foreground">Journey Started</span>
             </div>
           </div>
         </div>
@@ -224,29 +191,32 @@ const Experience = () => {
 // Extracted card component for cleaner code
 const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
   <>
-    {exp.current && (
-      <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium text-primary bg-primary/10 rounded-full mb-3">
-        Current
-      </span>
-    )}
+    <div className="flex items-center gap-3 mb-3">
+      {exp.current && (
+        <span className="inline-flex items-center px-2.5 py-1 text-xs font-medium text-primary bg-primary/10 rounded-full border border-primary/20">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary mr-1.5 animate-pulse" />
+          Current
+        </span>
+      )}
+    </div>
     
     <div className="mb-3">
       <h3 className="font-semibold text-lg text-foreground">{exp.role}</h3>
       <p className="text-primary font-medium">{exp.company}</p>
     </div>
 
-    <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-3">
-      <div className="flex items-center gap-1">
+    <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mb-3">
+      <div className="flex items-center gap-1.5">
         <Calendar className="w-3.5 h-3.5 text-primary/70" />
         <span>{exp.period}</span>
       </div>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         <MapPin className="w-3.5 h-3.5 text-primary/70" />
         <span>{exp.location}</span>
       </div>
     </div>
 
-    <ul className="space-y-1.5 mb-3">
+    <ul className="space-y-2 mb-4">
       {exp.highlights.slice(0, 2).map((highlight, i) => (
         <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
@@ -255,15 +225,15 @@ const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
       ))}
     </ul>
 
-    <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border">
-      {exp.technologies.slice(0, 4).map((tech, i) => (
-        <Badge key={i} variant="secondary" className="text-xs px-2 py-0.5 bg-primary/10 text-primary border-0 hover:bg-primary/20">
+    <div className="flex flex-wrap gap-2 pt-3 border-t border-border">
+      {exp.technologies.slice(0, 5).map((tech, i) => (
+        <Badge key={i} variant="secondary" className="text-xs px-2.5 py-0.5 bg-primary/10 text-primary border-0 hover:bg-primary/20">
           {tech}
         </Badge>
       ))}
-      {exp.technologies.length > 4 && (
-        <Badge variant="secondary" className="text-xs px-2 py-0.5 bg-muted text-muted-foreground border-0">
-          +{exp.technologies.length - 4}
+      {exp.technologies.length > 5 && (
+        <Badge variant="secondary" className="text-xs px-2.5 py-0.5 bg-muted text-muted-foreground border-0">
+          +{exp.technologies.length - 5}
         </Badge>
       )}
     </div>
