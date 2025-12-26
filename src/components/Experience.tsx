@@ -134,23 +134,86 @@ const Experience = () => {
 
         {/* Journey Path */}
         <div className="max-w-4xl mx-auto relative">
-          {/* Central glowing path line */}
-          <div 
-            className={`absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 transition-all duration-1000 ease-out ${isVisible ? 'opacity-100' : 'opacity-0'}`}
-            style={{
-              background: 'linear-gradient(180deg, hsl(var(--primary)) 0%, hsl(var(--chart-2)) 50%, hsl(var(--primary)/0.3) 100%)',
-              boxShadow: '0 0 20px hsl(var(--primary)/0.5), 0 0 40px hsl(var(--primary)/0.3)',
-            }}
-          />
-          
-          {/* Animated glow traveling down the path */}
-          <div 
-            className={`absolute left-1/2 -translate-x-1/2 w-3 h-20 rounded-full pointer-events-none ${isVisible ? 'animate-path-glow' : 'opacity-0'}`}
-            style={{
-              background: 'linear-gradient(180deg, transparent 0%, hsl(var(--primary)) 50%, transparent 100%)',
-              filter: 'blur(8px)',
-            }}
-          />
+          {/* Curved SVG Path */}
+          <svg
+            className={`absolute left-0 top-0 w-full h-full pointer-events-none transition-opacity duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            style={{ minHeight: '100%' }}
+          >
+            <defs>
+              <linearGradient id="curveGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
+                <stop offset="30%" stopColor="hsl(var(--chart-2))" stopOpacity="0.7" />
+                <stop offset="60%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="hsl(var(--chart-2))" stopOpacity="0.3" />
+              </linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="0.5" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="1" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            
+            {/* Background glow path */}
+            <path
+              d="M 50 0 
+                 C 30 5, 30 10, 50 15
+                 C 70 20, 70 25, 50 30
+                 C 30 35, 30 40, 50 45
+                 C 70 50, 70 55, 50 60
+                 C 30 65, 30 70, 50 75
+                 C 70 80, 70 85, 50 90
+                 C 40 93, 45 97, 50 100"
+              fill="none"
+              stroke="url(#curveGradient)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              filter="url(#softGlow)"
+              className="opacity-40"
+              vectorEffect="non-scaling-stroke"
+            />
+            
+            {/* Main curved path */}
+            <path
+              d="M 50 0 
+                 C 30 5, 30 10, 50 15
+                 C 70 20, 70 25, 50 30
+                 C 30 35, 30 40, 50 45
+                 C 70 50, 70 55, 50 60
+                 C 30 65, 30 70, 50 75
+                 C 70 80, 70 85, 50 90
+                 C 40 93, 45 97, 50 100"
+              fill="none"
+              stroke="url(#curveGradient)"
+              strokeWidth="0.4"
+              strokeLinecap="round"
+              filter="url(#glow)"
+              className={`${isVisible ? 'animate-draw-path' : ''}`}
+              strokeDasharray="300"
+              strokeDashoffset={isVisible ? "0" : "300"}
+              style={{ transition: 'stroke-dashoffset 2.5s ease-out' }}
+              vectorEffect="non-scaling-stroke"
+            />
+            
+            {/* Animated traveling dot */}
+            <circle r="0.8" fill="hsl(var(--primary))" filter="url(#glow)" className={isVisible ? 'animate-travel-dot' : 'opacity-0'}>
+              <animateMotion
+                dur="6s"
+                repeatCount="indefinite"
+                path="M 50 0 C 30 5, 30 10, 50 15 C 70 20, 70 25, 50 30 C 30 35, 30 40, 50 45 C 70 50, 70 55, 50 60 C 30 65, 30 70, 50 75 C 70 80, 70 85, 50 90 C 40 93, 45 97, 50 100"
+              />
+            </circle>
+          </svg>
 
           {/* Future destination */}
           <div className={`flex justify-center mb-8 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
@@ -264,14 +327,25 @@ const Experience = () => {
         .animate-float {
           animation: float 4s ease-in-out infinite;
         }
-        @keyframes pathGlow {
-          0% { top: -80px; opacity: 0; }
-          10% { opacity: 1; }
-          90% { opacity: 1; }
-          100% { top: calc(100% + 80px); opacity: 0; }
+        @keyframes drawPath {
+          from { stroke-dashoffset: 2000; }
+          to { stroke-dashoffset: 0; }
         }
-        .animate-path-glow {
-          animation: pathGlow 4s ease-in-out infinite;
+        .animate-draw-path {
+          animation: drawPath 2.5s ease-out forwards;
+        }
+        @keyframes travelDot {
+          0% { opacity: 0; }
+          5% { opacity: 1; }
+          95% { opacity: 1; }
+          100% { opacity: 0; }
+        }
+        .animate-travel-dot {
+          animation: travelDot 6s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+          0%, 100% { filter: drop-shadow(0 0 8px hsl(var(--primary)/0.6)); }
+          50% { filter: drop-shadow(0 0 20px hsl(var(--primary)/0.9)); }
         }
       `}</style>
     </section>
