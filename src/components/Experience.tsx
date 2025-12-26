@@ -231,25 +231,25 @@ const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
     )}
     
     <div className="mb-3">
-      <h3 className="font-semibold text-base text-foreground">{exp.role}</h3>
-      <p className="text-primary font-medium text-sm">{exp.company}</p>
+      <h3 className="font-semibold text-lg text-foreground">{exp.role}</h3>
+      <p className="text-primary font-medium">{exp.company}</p>
     </div>
 
-    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground mb-3">
+    <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground mb-3">
       <div className="flex items-center gap-1">
-        <Calendar className="w-3 h-3 text-primary/70" />
+        <Calendar className="w-3.5 h-3.5 text-primary/70" />
         <span>{exp.period}</span>
       </div>
       <div className="flex items-center gap-1">
-        <MapPin className="w-3 h-3 text-primary/70" />
+        <MapPin className="w-3.5 h-3.5 text-primary/70" />
         <span>{exp.location}</span>
       </div>
     </div>
 
     <ul className="space-y-1.5 mb-3">
       {exp.highlights.slice(0, 2).map((highlight, i) => (
-        <li key={i} className="text-xs text-muted-foreground flex items-start gap-2">
-          <span className="w-1 h-1 rounded-full bg-primary mt-1.5 flex-shrink-0" />
+        <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 flex-shrink-0" />
           {highlight}
         </li>
       ))}
@@ -257,12 +257,12 @@ const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
 
     <div className="flex flex-wrap gap-1.5 pt-2 border-t border-border">
       {exp.technologies.slice(0, 4).map((tech, i) => (
-        <Badge key={i} variant="secondary" className="text-[10px] px-2 py-0 bg-primary/10 text-primary border-0 hover:bg-primary/20">
+        <Badge key={i} variant="secondary" className="text-xs px-2 py-0.5 bg-primary/10 text-primary border-0 hover:bg-primary/20">
           {tech}
         </Badge>
       ))}
       {exp.technologies.length > 4 && (
-        <Badge variant="secondary" className="text-[10px] px-2 py-0 bg-muted text-muted-foreground border-0">
+        <Badge variant="secondary" className="text-xs px-2 py-0.5 bg-muted text-muted-foreground border-0">
           +{exp.technologies.length - 4}
         </Badge>
       )}
