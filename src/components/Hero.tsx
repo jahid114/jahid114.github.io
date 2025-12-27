@@ -84,15 +84,6 @@ const Hero = () => {
                     <span className="text-foreground">{secondPart}</span>
                   </>
                 )}
-                {!isTypingComplete && (
-                  <span 
-                    className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle rounded-full"
-                    style={{ 
-                      boxShadow: '0 0 8px hsl(var(--primary)), 0 0 16px hsl(var(--primary)/0.6)',
-                      animation: 'cursorPulse 0.8s ease-in-out infinite'
-                    }}
-                  />
-                )}
               </h1>
 
               {/* Role */}
