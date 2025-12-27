@@ -147,128 +147,213 @@ const Experience = () => {
           </p>
         </div>
 
-        {/* Futuristic Road Journey */}
-        <div className="max-w-5xl mx-auto relative">
+        {/* Winding Road Journey */}
+        <div className="max-w-6xl mx-auto relative">
           
-          {/* The Tech Road - Central Highway */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-24 md:w-32">
-            {/* Road base with perspective */}
-            <div className="absolute inset-0 bg-gradient-to-b from-muted/80 via-muted/60 to-muted/40 rounded-lg" 
-                 style={{ 
-                   boxShadow: 'inset 0 0 30px hsl(var(--primary)/0.1), 0 0 60px hsl(var(--primary)/0.05)' 
-                 }} 
+          {/* SVG Winding Road */}
+          <svg 
+            className="absolute inset-0 w-full h-full pointer-events-none" 
+            viewBox="0 0 1000 1600" 
+            preserveAspectRatio="none"
+            style={{ minHeight: '100%' }}
+          >
+            {/* Road path - winding snake pattern */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--muted))"
+              strokeWidth="60"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.6"
             />
-            
-            {/* Road borders - circuit lines */}
-            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-chart-2 to-primary opacity-60" 
-                 style={{ boxShadow: '0 0 10px hsl(var(--primary)/0.5)' }} />
-            <div className="absolute right-0 top-0 bottom-0 w-1 bg-gradient-to-b from-chart-2 via-primary to-chart-2 opacity-60"
-                 style={{ boxShadow: '0 0 10px hsl(var(--chart-2)/0.5)' }} />
-            
-            {/* Center static dashed line */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5"
-                 style={{
-                   background: 'repeating-linear-gradient(180deg, hsl(var(--primary)/0.6) 0px, hsl(var(--primary)/0.6) 20px, transparent 20px, transparent 40px)'
-                 }}
+            {/* Road border left */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.5"
+              style={{ transform: 'translateX(-29px)' }}
             />
-          </div>
+            {/* Road border right */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.5"
+              style={{ transform: 'translateX(29px)' }}
+            />
+            {/* Center dashed line */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="20 15"
+              opacity="0.4"
+            />
+          </svg>
 
           {/* Future destination - Rocket */}
-          <div className={`flex justify-center mb-20 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
+          <div className={`flex justify-center mb-12 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
             <div className="relative group z-10">
-              <div className="absolute -inset-8 bg-gradient-to-br from-primary/30 via-chart-2/20 to-transparent rounded-2xl blur-2xl animate-pulse opacity-75" />
-              <div className="relative flex items-center gap-3 px-8 py-4 bg-card/95 backdrop-blur-md border-2 border-primary/40 rounded-xl shadow-2xl shadow-primary/20 group-hover:border-primary/60 transition-all duration-300 group-hover:scale-105">
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-primary/20 rounded-full border border-primary/30">
-                  <Code className="w-3 h-3 text-primary" />
-                </div>
-                <Rocket className="w-5 h-5 text-primary animate-bounce" style={{ animationDuration: '2s' }} />
-                <span className="text-base font-semibold text-foreground font-mono">future.goals()</span>
+              <div className="absolute -inset-6 bg-gradient-to-br from-primary/20 via-chart-2/10 to-transparent rounded-full blur-xl animate-pulse opacity-75" />
+              <div className="relative flex items-center gap-3 px-6 py-3 bg-card/95 backdrop-blur-md border-2 border-primary/40 rounded-full shadow-lg shadow-primary/10 group-hover:border-primary/60 transition-all duration-300">
+                <Rocket className="w-5 h-5 text-primary" />
+                <span className="text-sm font-semibold text-foreground font-mono">Future Goals</span>
                 <Sparkles className="w-4 h-4 text-chart-2 animate-pulse" />
               </div>
             </div>
           </div>
 
-          {/* Experience cards as road stops */}
-          <div className="relative space-y-16 md:space-y-20">
+          {/* Experience cards along the winding road */}
+          <div className="relative space-y-8">
             {journeyExperiences.map((exp, index) => {
-              const isEven = index % 2 === 0;
               const delay = 300 + index * 150;
+              // Position cards alternating left/right based on the road curve
+              const positions = [
+                { align: 'justify-end', cardPos: 'mr-[15%]' },   // Row 1 - right side (curve going right)
+                { align: 'justify-start', cardPos: 'ml-[15%]' }, // Row 2 - left side (curve going left)
+                { align: 'justify-end', cardPos: 'mr-[15%]' },   // Row 3 - right side
+                { align: 'justify-start', cardPos: 'ml-[15%]' }, // Row 4 - left side
+                { align: 'justify-end', cardPos: 'mr-[15%]' },   // Row 5 - right side
+              ];
+              const pos = positions[index % positions.length];
               
               return (
                 <div 
                   key={index} 
-                  className={`relative flex items-center transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} ${isEven ? 'justify-start' : 'justify-end'}`}
+                  className={`relative flex ${pos.align} transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} py-8`}
                   style={{ transitionDelay: `${delay}ms` }}
                 >
-                  {/* Road stop marker - futuristic checkpoint */}
-                  <div className="absolute left-1/2 -translate-x-1/2 z-20">
-                    <div className={`relative ${exp.current ? 'w-14 h-14' : 'w-12 h-12'}`}>
-                      {/* Outer ring */}
-                      <div 
-                        className={`absolute inset-0 rounded-xl rotate-45 border-2 ${exp.current ? 'border-primary animate-pulse' : 'border-primary/50'}`}
-                        style={{ boxShadow: exp.current ? '0 0 20px hsl(var(--primary)/0.6), inset 0 0 10px hsl(var(--primary)/0.3)' : '0 0 10px hsl(var(--primary)/0.3)' }}
-                      />
-                      {/* Inner content */}
-                      <div className="absolute inset-2 rounded-lg rotate-45 bg-card border border-primary/30 flex items-center justify-center">
-                        <span className="text-primary font-mono text-xs font-bold -rotate-45">
-                          {String(experiences.length - index).padStart(2, '0')}
-                        </span>
-                      </div>
-                      {/* Pulse rings for current */}
-                      {exp.current && (
-                        <>
-                          <div className="absolute -inset-2 rounded-xl rotate-45 border border-primary/30 animate-ping" style={{ animationDuration: '2s' }} />
-                          <div className="absolute -inset-4 rounded-xl rotate-45 border border-primary/20 animate-ping" style={{ animationDuration: '2.5s' }} />
-                        </>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Connector beam from card to road */}
-                  <div 
-                    className={`absolute top-1/2 -translate-y-1/2 h-0.5 ${isEven ? 'right-[calc(50%+48px)] left-[calc(50%-48px)] md:left-auto md:w-16' : 'left-[calc(50%+48px)] right-[calc(50%-48px)] md:right-auto md:w-16'}`}
-                  >
-                    <div 
-                      className="h-full w-full bg-gradient-to-r from-primary/80 to-primary/20"
-                      style={{ 
-                        boxShadow: '0 0 10px hsl(var(--primary)/0.5)',
-                        background: isEven 
-                          ? 'linear-gradient(90deg, hsl(var(--primary)/0.2), hsl(var(--primary)/0.8))' 
-                          : 'linear-gradient(90deg, hsl(var(--primary)/0.8), hsl(var(--primary)/0.2))'
-                      }}
-                    />
-                    {/* Connection node */}
-                    <div 
-                      className={`absolute top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-primary ${isEven ? 'left-0' : 'right-0'}`}
-                      style={{ boxShadow: '0 0 8px hsl(var(--primary))' }}
-                    />
-                  </div>
-
-                  {/* Card */}
+                  {/* Card with rounded design */}
                   <Card className={`
-                    relative w-[calc(50%-60px)] md:w-[calc(50%-80px)] p-6 bg-card/95 backdrop-blur-md border overflow-visible z-10
+                    relative w-[320px] md:w-[380px] ${pos.cardPos} bg-card/95 backdrop-blur-md overflow-hidden z-10
+                    border-2 rounded-3xl
                     ${exp.current 
-                      ? 'border-primary/50 shadow-2xl shadow-primary/20' 
-                      : 'border-border hover:border-primary/40'
+                      ? 'border-primary/60 shadow-xl shadow-primary/15' 
+                      : 'border-border/60 hover:border-primary/40'
                     }
-                    transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/10
+                    transition-all duration-500 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10
                     group
                   `}>
-                    {/* Corner accents */}
-                    <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary/40 rounded-tl-lg" />
-                    <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary/40 rounded-tr-lg" />
-                    <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary/40 rounded-bl-lg" />
-                    <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary/40 rounded-br-lg" />
-                    
-                    {/* Shimmer effect on hover */}
-                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none overflow-hidden rounded-lg">
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-                    </div>
+                    {/* Top accent bar */}
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-chart-2 to-primary opacity-60" />
                     
                     {/* Card content */}
-                    <div className="relative z-10">
+                    <div className="p-6 relative z-10">
                       <ExperienceCard exp={exp} />
                     </div>
+                    
+                    {/* Bottom connector dot - visual hint that this connects to road */}
+                    <div 
+                      className={`absolute ${pos.align === 'justify-end' ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'} top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card`}
+                      style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.6)' }}
+                    />
                   </Card>
                 </div>
               );
@@ -276,15 +361,14 @@ const Experience = () => {
           </div>
 
           {/* Journey start - Origin point */}
-          <div className={`flex justify-center mt-20 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '1200ms' }}>
+          <div className={`flex justify-center mt-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '1200ms' }}>
             <div className="relative z-10">
-              <div className="absolute -inset-4 bg-chart-2/20 rounded-xl blur-xl" />
-              <div className="relative flex items-center gap-3 px-6 py-3 bg-card/95 backdrop-blur-md rounded-xl border border-chart-2/40">
+              <div className="absolute -inset-4 bg-chart-2/15 rounded-full blur-xl" />
+              <div className="relative flex items-center gap-3 px-6 py-3 bg-card/95 backdrop-blur-md rounded-full border-2 border-chart-2/40">
                 <Terminal className="w-4 h-4 text-chart-2" />
                 <span className="text-sm font-mono text-muted-foreground">
-                  <span className="text-chart-2">$</span> init journey --start
+                  Journey's Start
                 </span>
-                <div className="w-2 h-4 bg-chart-2 animate-blink-cursor" />
               </div>
             </div>
           </div>
