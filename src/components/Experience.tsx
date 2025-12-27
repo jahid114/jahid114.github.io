@@ -157,7 +157,16 @@ const Experience = () => {
             preserveAspectRatio="none"
             style={{ minHeight: '100%' }}
           >
-            {/* Single green line */}
+            <defs>
+              <filter id="roadGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            {/* Single green line with glow */}
             <path
               d="M 500 0 
                  L 500 100
@@ -189,6 +198,7 @@ const Experience = () => {
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
+              filter="url(#roadGlow)"
             />
           </svg>
 
