@@ -70,21 +70,21 @@ const Projects = () => {
         </div>
 
         {/* Featured Projects */}
-        <div className="grid md:grid-cols-2 gap-8 mb-12 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12 max-w-5xl mx-auto">
           {projects
             .filter((p) => p.featured)
             .map((project, index) => (
               <Card
                 key={index}
-                className={`p-8 bg-gradient-to-br ${project.gradient} border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group relative overflow-hidden`}
+                className={`p-6 md:p-8 bg-gradient-to-br ${project.gradient} border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group relative overflow-hidden`}
               >
                 {/* Decorative corner */}
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-primary/10 to-transparent" />
                 
                 <div className="relative z-10">
-                  <div className="flex items-start justify-between mb-6">
-                    <div className="p-4 bg-background/80 backdrop-blur-sm rounded-2xl border border-border group-hover:border-primary/30 transition-colors">
-                      <Folder className="w-8 h-8 text-primary" />
+                  <div className="flex items-start justify-between mb-4 md:mb-6">
+                    <div className="p-3 md:p-4 bg-background/80 backdrop-blur-sm rounded-xl md:rounded-2xl border border-border group-hover:border-primary/30 transition-colors">
+                      <Folder className="w-6 h-6 md:w-8 md:h-8 text-primary" />
                     </div>
                     <div className="flex gap-3">
                       <a
@@ -99,10 +99,10 @@ const Projects = () => {
                     </div>
                   </div>
 
-                  <h3 className="font-bold text-xl text-foreground mb-3 group-hover:text-primary transition-colors">
+                  <h3 className="font-bold text-lg md:text-xl text-foreground mb-2 md:mb-3 group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-muted-foreground leading-relaxed mb-6">
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4 md:mb-6">
                     {project.description}
                   </p>
 
@@ -119,13 +119,13 @@ const Projects = () => {
         </div>
 
         {/* Other Projects */}
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto mb-12">
           {projects
             .filter((p) => !p.featured)
             .map((project, index) => (
               <Card
                 key={index}
-                className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
+                className="p-4 md:p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="p-2 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">

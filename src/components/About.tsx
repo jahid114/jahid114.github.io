@@ -36,7 +36,7 @@ const About = () => {
           </h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Bio Section */}
           <div className="space-y-6">
             <p className="text-muted-foreground leading-relaxed text-justify">
@@ -52,37 +52,37 @@ const About = () => {
               <span className="text-primary font-semibold">DevOps</span> practices.
             </p>
 
-            <div className="flex flex-wrap gap-4 text-sm text-muted-foreground pt-4">
-              <div className="flex items-center gap-2 px-4 py-2 bg-background rounded-full border border-border">
-                <MapPin className="w-4 h-4 text-primary" />
+            <div className="flex flex-wrap gap-3 md:gap-4 text-sm text-muted-foreground pt-4">
+              <div className="flex items-center gap-2 px-3 md:px-4 py-2 bg-background rounded-full border border-border text-xs md:text-sm">
+                <MapPin className="w-3 h-3 md:w-4 md:h-4 text-primary" />
                 <span>Chittagong, Bangladesh</span>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 bg-background rounded-full border border-border">
-                <Mail className="w-4 h-4 text-primary" />
-                <a href="mailto:jahidctgcse@gmail.com" className="hover:text-primary transition-colors">
+              <div className="flex items-center gap-2 px-3 md:px-4 py-2 bg-background rounded-full border border-border text-xs md:text-sm">
+                <Mail className="w-3 h-3 md:w-4 md:h-4 text-primary" />
+                <a href="mailto:jahidctgcse@gmail.com" className="hover:text-primary transition-colors break-all">
                   jahidctgcse@gmail.com
                 </a>
               </div>
-              <div className="flex items-center gap-2 px-4 py-2 bg-background rounded-full border border-border">
-                <Phone className="w-4 h-4 text-primary" />
+              <div className="flex items-center gap-2 px-3 md:px-4 py-2 bg-background rounded-full border border-border text-xs md:text-sm">
+                <Phone className="w-3 h-3 md:w-4 md:h-4 text-primary" />
                 <span>+880 1935 435096</span>
               </div>
             </div>
           </div>
 
           {/* Highlights Grid */}
-          <div className="space-y-5">
+          <div className="space-y-4 md:space-y-5">
             {highlights.map((item, index) => (
               <Card
                 key={index}
-                className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
+                className="p-4 md:p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
               >
-                <div className="flex items-start gap-5">
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
-                    <item.icon className="w-6 h-6 text-primary-foreground" />
+                <div className="flex items-start gap-4 md:gap-5">
+                  <div className="p-3 md:p-4 rounded-xl md:rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
+                    <item.icon className="w-5 h-5 md:w-6 md:h-6 text-primary-foreground" />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-lg text-foreground mb-1 group-hover:text-primary transition-colors">
+                    <h3 className="font-semibold text-base md:text-lg text-foreground mb-1 group-hover:text-primary transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">{item.description}</p>
