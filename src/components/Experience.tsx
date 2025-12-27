@@ -135,15 +135,14 @@ const Experience = () => {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 text-sm font-mono text-primary bg-primary/10 rounded-full border border-primary/20 mb-4">
-            <Terminal className="w-3 h-3" />
-            ~/experience
+          <span className="text-primary font-medium uppercase tracking-wider text-sm mb-2 block">
+            Experience
           </span>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mt-2">
-            The Code <span className="gradient-text">Highway</span>
+          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground">
+            Professional <span className="gradient-text">Journey</span>
           </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto font-mono text-sm">
-            {"// navigating through the tech landscape"}
+          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+            A path of continuous growth and learning
           </p>
         </div>
 
