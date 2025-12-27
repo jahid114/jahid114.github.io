@@ -147,17 +147,51 @@ const Experience = () => {
           </p>
         </div>
 
-        {/* Journey Layout */}
+        {/* Winding Road Journey */}
         <div className="max-w-6xl mx-auto relative">
           
-          {/* SVG Green Line Road */}
+          {/* SVG Winding Road */}
           <svg 
             className="absolute inset-0 w-full h-full pointer-events-none" 
             viewBox="0 0 1000 1600" 
             preserveAspectRatio="none"
             style={{ minHeight: '100%' }}
           >
-            {/* Green road line */}
+            {/* Road path - winding snake pattern */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--muted))"
+              strokeWidth="60"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.6"
+            />
+            {/* Road border left */}
             <path
               d="M 500 0 
                  L 500 100
@@ -186,10 +220,81 @@ const Experience = () => {
                  L 500 1600"
               fill="none"
               stroke="hsl(var(--primary))"
-              strokeWidth="4"
+              strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
-              opacity="0.6"
+              opacity="0.5"
+              style={{ transform: 'translateX(-29px)' }}
+            />
+            {/* Road border right */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.5"
+              style={{ transform: 'translateX(29px)' }}
+            />
+            {/* Center dashed line */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeDasharray="20 15"
+              opacity="0.4"
             />
           </svg>
 
@@ -244,6 +349,11 @@ const Experience = () => {
                       <ExperienceCard exp={exp} />
                     </div>
                     
+                    {/* Bottom connector dot - visual hint that this connects to road */}
+                    <div 
+                      className={`absolute ${pos.align === 'justify-end' ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'} top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card`}
+                      style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.6)' }}
+                    />
                   </Card>
                 </div>
               );
