@@ -192,16 +192,71 @@ const Experience = () => {
               ))}
             </div>
 
+            {/* Code snippet particles floating on road */}
+            <div className="absolute inset-0 overflow-hidden">
+              {isVisible && ['const', 'async', 'await', 'return', 'export', 'import', 'class', 'function'].map((snippet, i) => (
+                <div
+                  key={i}
+                  className="absolute text-[10px] font-mono text-primary/40 animate-code-float"
+                  style={{
+                    left: `${10 + (i % 2) * 60}%`,
+                    animationDelay: `${i * 1.2}s`,
+                    animationDuration: `${6 + (i % 3)}s`
+                  }}
+                >
+                  {snippet}
+                </div>
+              ))}
+            </div>
+
+            {/* Floating curly braces */}
+            <div className="absolute inset-0 overflow-hidden">
+              {isVisible && ['{', '}', '()', '[]', ';', '=>'].map((char, i) => (
+                <div
+                  key={`char-${i}`}
+                  className="absolute text-lg font-mono text-chart-2/30 animate-symbol-drift"
+                  style={{
+                    left: `${15 + (i % 3) * 30}%`,
+                    animationDelay: `${i * 0.8}s`,
+                    animationDuration: `${5 + i * 0.5}s`
+                  }}
+                >
+                  {char}
+                </div>
+              ))}
+            </div>
+
             {/* Traveling data packets */}
-            {isVisible && [...Array(3)].map((_, i) => (
+            {isVisible && [...Array(4)].map((_, i) => (
               <div
                 key={i}
-                className="absolute left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-primary animate-travel-packet"
+                className="absolute left-1/2 -translate-x-1/2 animate-travel-packet"
                 style={{
-                  animationDelay: `${i * 2.5}s`,
-                  boxShadow: '0 0 15px hsl(var(--primary)), 0 0 30px hsl(var(--primary)/0.5)'
+                  animationDelay: `${i * 2}s`,
                 }}
-              />
+              >
+                <div 
+                  className="w-3 h-3 rounded-full bg-primary"
+                  style={{ boxShadow: '0 0 15px hsl(var(--primary)), 0 0 30px hsl(var(--primary)/0.5)' }}
+                />
+                {/* Trailing particles */}
+                <div className="absolute top-3 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-primary/60" style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.5)' }} />
+                <div className="absolute top-5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-primary/40" style={{ boxShadow: '0 0 6px hsl(var(--primary)/0.3)' }} />
+              </div>
+            ))}
+
+            {/* Hexagon tech nodes */}
+            {isVisible && [...Array(5)].map((_, i) => (
+              <div
+                key={`hex-${i}`}
+                className="absolute left-1/2 -translate-x-1/2 animate-hex-float"
+                style={{
+                  top: `${15 + i * 18}%`,
+                  animationDelay: `${i * 0.6}s`,
+                }}
+              >
+                <div className="w-2 h-2 rotate-45 border border-chart-2/40 bg-chart-2/10" />
+              </div>
             ))}
           </div>
 
@@ -365,6 +420,36 @@ const Experience = () => {
         }
         .animate-blink-cursor {
           animation: blink-cursor 1s step-end infinite;
+        }
+        
+        @keyframes code-float {
+          0% { top: 100%; opacity: 0; transform: translateX(0); }
+          10% { opacity: 0.5; }
+          50% { transform: translateX(10px); }
+          90% { opacity: 0.5; }
+          100% { top: -5%; opacity: 0; transform: translateX(-5px); }
+        }
+        .animate-code-float {
+          animation: code-float 7s ease-in-out infinite;
+        }
+        
+        @keyframes symbol-drift {
+          0% { top: 100%; opacity: 0; transform: rotate(0deg) scale(0.8); }
+          20% { opacity: 0.4; }
+          50% { transform: rotate(180deg) scale(1.2); }
+          80% { opacity: 0.4; }
+          100% { top: -10%; opacity: 0; transform: rotate(360deg) scale(0.8); }
+        }
+        .animate-symbol-drift {
+          animation: symbol-drift 8s ease-in-out infinite;
+        }
+        
+        @keyframes hex-float {
+          0%, 100% { transform: translateX(-50%) translateY(0) rotate(45deg); opacity: 0.3; }
+          50% { transform: translateX(-50%) translateY(-15px) rotate(45deg); opacity: 0.6; }
+        }
+        .animate-hex-float {
+          animation: hex-float 3s ease-in-out infinite;
         }
       `}</style>
     </section>
