@@ -164,41 +164,74 @@ const Experience = () => {
                   <feMergeNode in="SourceGraphic"/>
                 </feMerge>
               </filter>
+              <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+              {/* Define the path for animation */}
+              <path
+                id="roadPath"
+                d="M 500 0 
+                   L 500 60
+                   Q 500 100, 650 100
+                   L 920 100
+                   Q 950 100, 950 140
+                   L 950 300
+                   Q 950 340, 920 340
+                   L 80 340
+                   Q 50 340, 50 380
+                   L 50 540
+                   Q 50 580, 80 580
+                   L 920 580
+                   Q 950 580, 950 620
+                   L 950 780
+                   Q 950 820, 920 820
+                   L 80 820
+                   Q 50 820, 50 860
+                   L 50 1020
+                   Q 50 1060, 80 1060
+                   L 920 1060
+                   Q 950 1060, 950 1100
+                   L 950 1260
+                   Q 950 1300, 920 1300
+                   L 500 1300
+                   L 500 1600"
+                fill="none"
+              />
             </defs>
             {/* Single green line with glow */}
-            <path
-              d="M 500 0 
-                 L 500 60
-                 Q 500 100, 650 100
-                 L 920 100
-                 Q 950 100, 950 140
-                 L 950 300
-                 Q 950 340, 920 340
-                 L 80 340
-                 Q 50 340, 50 380
-                 L 50 540
-                 Q 50 580, 80 580
-                 L 920 580
-                 Q 950 580, 950 620
-                 L 950 780
-                 Q 950 820, 920 820
-                 L 80 820
-                 Q 50 820, 50 860
-                 L 50 1020
-                 Q 50 1060, 80 1060
-                 L 920 1060
-                 Q 950 1060, 950 1100
-                 L 950 1260
-                 Q 950 1300, 920 1300
-                 L 500 1300
-                 L 500 1600"
-              fill="none"
+            <use 
+              href="#roadPath" 
               stroke="hsl(var(--primary))"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
               filter="url(#roadGlow)"
             />
+            {/* Traveling dot */}
+            <circle r="8" fill="hsl(var(--primary))" filter="url(#dotGlow)">
+              <animateMotion
+                dur="8s"
+                repeatCount="indefinite"
+                rotate="auto"
+              >
+                <mpath href="#roadPath" />
+              </animateMotion>
+            </circle>
+            {/* Second traveling dot with delay */}
+            <circle r="5" fill="hsl(var(--chart-2))" filter="url(#dotGlow)" opacity="0.8">
+              <animateMotion
+                dur="8s"
+                repeatCount="indefinite"
+                rotate="auto"
+                begin="4s"
+              >
+                <mpath href="#roadPath" />
+              </animateMotion>
+            </circle>
           </svg>
 
           {/* Future destination - Rocket */}
