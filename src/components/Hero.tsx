@@ -11,17 +11,42 @@ const Hero = () => {
 
   useEffect(() => {
     let currentIndex = 0;
-    const typingInterval = setInterval(() => {
-      if (currentIndex <= fullName.length) {
-        setDisplayedText(fullName.slice(0, currentIndex));
-        currentIndex++;
+    let isDeleting = false;
+    let timeoutId: NodeJS.Timeout;
+    
+    const typeChar = () => {
+      if (!isDeleting) {
+        // Typing forward
+        if (currentIndex <= fullName.length) {
+          setDisplayedText(fullName.slice(0, currentIndex));
+          currentIndex++;
+          timeoutId = setTimeout(typeChar, 100);
+        } else {
+          // Finished typing, pause then start deleting
+          setIsTypingComplete(true);
+          timeoutId = setTimeout(() => {
+            isDeleting = true;
+            typeChar();
+          }, 2000); // 2 second pause before deleting
+        }
       } else {
-        clearInterval(typingInterval);
-        setIsTypingComplete(true);
+        // Deleting
+        if (currentIndex > 0) {
+          currentIndex--;
+          setDisplayedText(fullName.slice(0, currentIndex));
+          timeoutId = setTimeout(typeChar, 50);
+        } else {
+          // Finished deleting, pause then start typing again
+          setIsTypingComplete(false);
+          isDeleting = false;
+          timeoutId = setTimeout(typeChar, 1000); // 1 second pause before retyping
+        }
       }
-    }, 100);
+    };
+    
+    typeChar();
 
-    return () => clearInterval(typingInterval);
+    return () => clearTimeout(timeoutId);
   }, []);
 
   // Split the displayed text for styling
