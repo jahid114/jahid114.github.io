@@ -149,6 +149,49 @@ const Experience = () => {
 
         {/* Journey Layout */}
         <div className="max-w-6xl mx-auto relative">
+          
+          {/* SVG Green Line Road */}
+          <svg 
+            className="absolute inset-0 w-full h-full pointer-events-none" 
+            viewBox="0 0 1000 1600" 
+            preserveAspectRatio="none"
+            style={{ minHeight: '100%' }}
+          >
+            {/* Green road line */}
+            <path
+              d="M 500 0 
+                 L 500 100
+                 Q 500 150, 750 150
+                 L 850 150
+                 Q 900 150, 900 200
+                 L 900 350
+                 Q 900 400, 850 400
+                 L 150 400
+                 Q 100 400, 100 450
+                 L 100 600
+                 Q 100 650, 150 650
+                 L 850 650
+                 Q 900 650, 900 700
+                 L 900 850
+                 Q 900 900, 850 900
+                 L 150 900
+                 Q 100 900, 100 950
+                 L 100 1100
+                 Q 100 1150, 150 1150
+                 L 850 1150
+                 Q 900 1150, 900 1200
+                 L 900 1350
+                 Q 900 1400, 850 1400
+                 L 500 1400
+                 L 500 1600"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.6"
+            />
+          </svg>
 
           {/* Future destination - Rocket */}
           <div className={`flex justify-center mb-12 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
