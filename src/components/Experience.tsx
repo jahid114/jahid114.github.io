@@ -219,11 +219,11 @@ const Experience = () => {
               const delay = 300 + index * 150;
               // Position cards alternating left/right based on the road curve
               const positions = [
-                { align: 'justify-end', cardPos: 'mr-[15%]' },   // Row 1 - right side (curve going right)
-                { align: 'justify-start', cardPos: 'ml-[15%]' }, // Row 2 - left side (curve going left)
-                { align: 'justify-end', cardPos: 'mr-[15%]' },   // Row 3 - right side
-                { align: 'justify-start', cardPos: 'ml-[15%]' }, // Row 4 - left side
-                { align: 'justify-end', cardPos: 'mr-[15%]' },   // Row 5 - right side
+                { align: 'justify-end', cardPos: 'mr-[5%]' },   // Row 1 - right side (curve going right)
+                { align: 'justify-start', cardPos: 'ml-[5%]' }, // Row 2 - left side (curve going left)
+                { align: 'justify-end', cardPos: 'mr-[5%]' },   // Row 3 - right side
+                { align: 'justify-start', cardPos: 'ml-[5%]' }, // Row 4 - left side
+                { align: 'justify-end', cardPos: 'mr-[5%]' },   // Row 5 - right side
               ];
               const pos = positions[index % positions.length];
               
