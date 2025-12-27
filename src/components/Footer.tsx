@@ -7,7 +7,7 @@ const Footer = () => {
     <footer className="py-12 bg-card border-t border-border relative overflow-hidden">
       {/* Background decoration */}
       <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent" />
-      
+
       <div className="container mx-auto px-4 relative z-10">
         <div className="flex flex-col items-center gap-8">
           {/* Logo */}
@@ -47,12 +47,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <div className="text-center space-y-2">
-            <p className="text-sm text-muted-foreground flex items-center gap-1 justify-center">
-              Built with <Heart className="w-4 h-4 text-destructive fill-destructive" /> using React & Tailwind CSS
-            </p>
-            <p className="text-sm text-muted-foreground">
-              © {currentYear} MD Zanea Alam Jahid. All rights reserved.
-            </p>
+            <p className="text-sm text-muted-foreground">© {currentYear} MD Zanea Alam Jahid. All rights reserved.</p>
           </div>
         </div>
       </div>
