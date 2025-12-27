@@ -2,8 +2,32 @@ import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.jpg";
 import profilePhoto from "@/assets/profile-photo.png";
+import { useState, useEffect } from "react";
 
 const Hero = () => {
+  const fullName = "MD Zanea Alam Jahid";
+  const [displayedText, setDisplayedText] = useState("");
+  const [isTypingComplete, setIsTypingComplete] = useState(false);
+
+  useEffect(() => {
+    let currentIndex = 0;
+    const typingInterval = setInterval(() => {
+      if (currentIndex <= fullName.length) {
+        setDisplayedText(fullName.slice(0, currentIndex));
+        currentIndex++;
+      } else {
+        clearInterval(typingInterval);
+        setIsTypingComplete(true);
+      }
+    }, 100);
+
+    return () => clearInterval(typingInterval);
+  }, []);
+
+  // Split the displayed text for styling
+  const firstPart = displayedText.slice(0, 14); // "MD Zanea Alam "
+  const secondPart = displayedText.slice(14);   // "Jahid"
+
   return (
     <section
       id="hero"
@@ -51,11 +75,19 @@ const Hero = () => {
 
             {/* Right Side - Content */}
             <div className="text-center lg:text-left max-w-xl">
-              {/* Name */}
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 leading-tight">
-                <span className="gradient-text">MD Zanea Alam</span>
-                <br />
-                <span className="text-foreground">Jahid</span>
+              {/* Name with typing animation */}
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold mb-4 leading-tight min-h-[4rem] md:min-h-[5rem]">
+                <span className="gradient-text">{firstPart}</span>
+                {displayedText.length > 14 && (
+                  <>
+                    <br />
+                    <span className="text-foreground">{secondPart}</span>
+                  </>
+                )}
+                <span 
+                  className={`inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle ${isTypingComplete ? 'animate-blink' : ''}`}
+                  style={{ animation: isTypingComplete ? 'blink 1s step-end infinite' : 'none' }}
+                />
               </h1>
 
               {/* Role */}
@@ -132,5 +164,18 @@ const Hero = () => {
     </section>
   );
 };
+
+// Add blink keyframe animation
+const style = document.createElement('style');
+style.textContent = `
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+`;
+if (!document.querySelector('[data-hero-styles]')) {
+  style.setAttribute('data-hero-styles', 'true');
+  document.head.appendChild(style);
+}
 
 export default Hero;
