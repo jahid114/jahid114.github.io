@@ -133,13 +133,93 @@ const Experience = () => {
         </div>
 
         {/* Journey Path */}
-        <div className="max-w-3xl mx-auto relative">
+        <div className="max-w-4xl mx-auto relative">
+          {/* SVG curved path that winds through the timeline */}
+          <svg 
+            className="absolute left-1/2 -translate-x-1/2 top-0 h-full w-40 pointer-events-none z-0"
+            preserveAspectRatio="none"
+            viewBox="0 0 160 1000"
+            style={{ height: `calc(100% + 50px)` }}
+          >
+            <defs>
+              <linearGradient id="journeyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
+                <stop offset="30%" stopColor="hsl(var(--chart-2))" stopOpacity="0.8" />
+                <stop offset="60%" stopColor="hsl(var(--primary))" stopOpacity="0.7" />
+                <stop offset="100%" stopColor="hsl(var(--chart-2))" stopOpacity="0.6" />
+              </linearGradient>
+              <filter id="pathGlow">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            
+            {/* Glowing background path */}
+            <path
+              d="M 80 0 
+                 C 30 80, 130 120, 80 180
+                 C 30 240, 130 300, 80 360
+                 C 30 420, 130 480, 80 540
+                 C 30 600, 130 660, 80 720
+                 C 30 780, 130 840, 80 900
+                 C 30 960, 80 1000, 80 1000"
+              fill="none"
+              stroke="url(#journeyGradient)"
+              strokeWidth="20"
+              strokeLinecap="round"
+              className="opacity-15"
+            />
+            
+            {/* Main path line */}
+            <path
+              d="M 80 0 
+                 C 30 80, 130 120, 80 180
+                 C 30 240, 130 300, 80 360
+                 C 30 420, 130 480, 80 540
+                 C 30 600, 130 660, 80 720
+                 C 30 780, 130 840, 80 900
+                 C 30 960, 80 1000, 80 1000"
+              fill="none"
+              stroke="url(#journeyGradient)"
+              strokeWidth="4"
+              strokeLinecap="round"
+              filter="url(#pathGlow)"
+              className={isVisible ? '' : 'opacity-0'}
+              strokeDasharray="2000"
+              strokeDashoffset={isVisible ? "0" : "2000"}
+              style={{ transition: 'stroke-dashoffset 3s ease-out' }}
+            />
+            
+            {/* Animated traveling dot */}
+            <circle 
+              r="8" 
+              fill="hsl(var(--primary))" 
+              filter="url(#pathGlow)"
+              className={isVisible ? '' : 'opacity-0'}
+            >
+              <animateMotion
+                dur="6s"
+                repeatCount="indefinite"
+                path="M 80 0 
+                      C 30 80, 130 120, 80 180
+                      C 30 240, 130 300, 80 360
+                      C 30 420, 130 480, 80 540
+                      C 30 600, 130 660, 80 720
+                      C 30 780, 130 840, 80 900
+                      C 30 960, 80 1000, 80 1000"
+              />
+            </circle>
+          </svg>
+
           {/* Future destination */}
-          <div className={`flex justify-center mb-12 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
-            <div className="relative group">
+          <div className={`flex justify-center mb-16 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
+            <div className="relative group z-10">
               <div className="absolute -inset-6 bg-gradient-to-br from-primary/30 via-chart-2/20 to-transparent rounded-full blur-2xl animate-pulse opacity-75 group-hover:opacity-100 transition-opacity" />
               <div className="absolute -inset-3 bg-primary/20 rounded-full blur-xl animate-pulse" style={{ animationDelay: '0.5s' }} />
-              <div className="relative flex items-center gap-3 px-8 py-4 bg-card/80 backdrop-blur-sm border-2 border-primary/40 rounded-full shadow-2xl shadow-primary/20 group-hover:border-primary/60 transition-all duration-300 group-hover:scale-105">
+              <div className="relative flex items-center gap-3 px-8 py-4 bg-card/90 backdrop-blur-sm border-2 border-primary/40 rounded-full shadow-2xl shadow-primary/20 group-hover:border-primary/60 transition-all duration-300 group-hover:scale-105">
                 <Rocket className="w-5 h-5 text-primary animate-bounce" style={{ animationDuration: '2s' }} />
                 <span className="text-base font-semibold text-foreground">Future Goals</span>
                 <Sparkles className="w-4 h-4 text-chart-2 animate-pulse" />
@@ -147,171 +227,64 @@ const Experience = () => {
             </div>
           </div>
 
-          {/* Experience cards with path going through */}
-          <div className="relative">
+          {/* Experience cards as waypoints */}
+          <div className="relative space-y-12">
             {journeyExperiences.map((exp, index) => {
               const isEven = index % 2 === 0;
               const delay = 300 + index * 150;
-              const isLast = index === journeyExperiences.length - 1;
               
               return (
                 <div 
                   key={index} 
-                  className={`relative transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                  className={`relative flex items-center transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} ${isEven ? 'justify-start' : 'justify-end'}`}
                   style={{ transitionDelay: `${delay}ms` }}
                 >
-                  {/* Card with path flowing through it */}
-                  <div className="relative">
-                    {/* Path entering from top */}
-                    <div className="absolute left-1/2 -translate-x-1/2 -top-6 w-1 h-6 z-0">
-                      <div 
-                        className="w-full h-full rounded-full"
-                        style={{
-                          background: 'linear-gradient(180deg, hsl(var(--primary)/0.6), hsl(var(--chart-2)/0.8))',
-                          boxShadow: '0 0 15px hsl(var(--primary)/0.4)',
-                        }}
-                      />
+                  {/* Waypoint node on the path */}
+                  <div className="absolute left-1/2 -translate-x-1/2 z-20">
+                    <div className={`relative ${exp.current ? 'w-6 h-6' : 'w-5 h-5'}`}>
+                      <div className={`absolute inset-0 rounded-full bg-gradient-to-br from-primary to-chart-2 ${exp.current ? 'animate-pulse' : ''}`} 
+                           style={{ boxShadow: '0 0 20px hsl(var(--primary)/0.6)' }} />
+                      <div className="absolute inset-1 rounded-full bg-card" />
+                      <div className="absolute inset-2 rounded-full bg-gradient-to-br from-primary to-chart-2" />
                     </div>
-
-                    {/* Main card */}
-                    <Card className={`
-                      relative p-6 bg-card/90 backdrop-blur-sm border-2 overflow-visible
-                      ${exp.current 
-                        ? 'border-primary/50 shadow-2xl shadow-primary/20' 
-                        : 'border-border hover:border-primary/40'
-                      }
-                      transition-all duration-500 hover:scale-[1.01] hover:shadow-2xl hover:shadow-primary/10
-                      group
-                    `}>
-                      {/* Path line going through the card - horizontal wave */}
-                      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-lg">
-                        <svg 
-                          className="absolute inset-0 w-full h-full" 
-                          preserveAspectRatio="none"
-                          viewBox="0 0 100 100"
-                        >
-                          <defs>
-                            <linearGradient id={`pathGrad-${index}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.7" />
-                              <stop offset="50%" stopColor="hsl(var(--chart-2))" stopOpacity="0.9" />
-                              <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.7" />
-                            </linearGradient>
-                            <filter id={`glow-${index}`}>
-                              <feGaussianBlur stdDeviation="2" result="blur" />
-                              <feMerge>
-                                <feMergeNode in="blur" />
-                                <feMergeNode in="SourceGraphic" />
-                              </feMerge>
-                            </filter>
-                          </defs>
-                          
-                          {/* Glowing background wave */}
-                          <path
-                            d={isEven 
-                              ? "M -5 50 Q 25 30, 50 50 T 105 50"
-                              : "M -5 50 Q 25 70, 50 50 T 105 50"
-                            }
-                            fill="none"
-                            stroke={`url(#pathGrad-${index})`}
-                            strokeWidth="8"
-                            strokeLinecap="round"
-                            className="opacity-20"
-                            vectorEffect="non-scaling-stroke"
-                          />
-                          
-                          {/* Main wave path */}
-                          <path
-                            d={isEven 
-                              ? "M -5 50 Q 25 30, 50 50 T 105 50"
-                              : "M -5 50 Q 25 70, 50 50 T 105 50"
-                            }
-                            fill="none"
-                            stroke={`url(#pathGrad-${index})`}
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            filter={`url(#glow-${index})`}
-                            vectorEffect="non-scaling-stroke"
-                            className={isVisible ? 'animate-dash' : ''}
-                            strokeDasharray="200"
-                            strokeDashoffset={isVisible ? "0" : "200"}
-                            style={{ transition: `stroke-dashoffset 1.5s ease-out ${delay}ms` }}
-                          />
-                          
-                          {/* Traveling dot */}
-                          <circle 
-                            r="4" 
-                            fill="hsl(var(--primary))" 
-                            filter={`url(#glow-${index})`}
-                            className={isVisible ? '' : 'opacity-0'}
-                          >
-                            <animateMotion
-                              dur="3s"
-                              repeatCount="indefinite"
-                              path={isEven 
-                                ? "M -5 50 Q 25 30, 50 50 T 105 50"
-                                : "M -5 50 Q 25 70, 50 50 T 105 50"
-                              }
-                              begin={`${index * 0.5}s`}
-                            />
-                          </circle>
-                        </svg>
-                      </div>
-
-                      {/* Entry/exit indicators on card edges */}
-                      <div className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-primary to-chart-2 shadow-lg shadow-primary/50 z-10" />
-                      <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-4 h-4 rounded-full bg-gradient-to-br from-chart-2 to-primary shadow-lg shadow-chart-2/50 z-10" />
-                      
-                      {/* Card content */}
-                      <div className="relative z-10">
-                        <ExperienceCard exp={exp} />
-                      </div>
-                    </Card>
-
-                    {/* Path exiting to bottom (curved connector to next card) */}
-                    {!isLast && (
-                      <div className="flex justify-center">
-                        <svg 
-                          className="w-32 h-16" 
-                          viewBox="0 0 100 50"
-                          preserveAspectRatio="none"
-                        >
-                          <defs>
-                            <linearGradient id={`connectorGrad-${index}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                              <stop offset="0%" stopColor="hsl(var(--chart-2))" stopOpacity="0.8" />
-                              <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
-                              <stop offset="100%" stopColor="hsl(var(--chart-2))" stopOpacity="0.8" />
-                            </linearGradient>
-                          </defs>
-                          <path
-                            d={isEven 
-                              ? "M 50 0 Q 80 25, 50 50"
-                              : "M 50 0 Q 20 25, 50 50"
-                            }
-                            fill="none"
-                            stroke={`url(#connectorGrad-${index})`}
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            style={{
-                              filter: 'drop-shadow(0 0 8px hsl(var(--primary)/0.5))',
-                            }}
-                          />
-                          {/* Connector dots */}
-                          <circle cx="50" cy="0" r="3" fill="hsl(var(--chart-2))" />
-                          <circle cx="50" cy="50" r="3" fill="hsl(var(--chart-2))" />
-                        </svg>
-                      </div>
-                    )}
                   </div>
+
+                  {/* Card */}
+                  <Card className={`
+                    relative w-[calc(50%-40px)] p-6 bg-card/90 backdrop-blur-sm border-2 overflow-visible z-10
+                    ${exp.current 
+                      ? 'border-primary/50 shadow-2xl shadow-primary/20' 
+                      : 'border-border hover:border-primary/40'
+                    }
+                    transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/10
+                    group
+                  `}>
+                    {/* Connector line from card to waypoint */}
+                    <div 
+                      className={`absolute top-1/2 -translate-y-1/2 w-8 h-0.5 bg-gradient-to-r ${isEven ? 'right-0 translate-x-full from-primary/60 to-primary/20' : 'left-0 -translate-x-full from-primary/20 to-primary/60'}`}
+                      style={{ boxShadow: '0 0 10px hsl(var(--primary)/0.4)' }}
+                    />
+                    
+                    {/* Shimmer effect on hover */}
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none overflow-hidden rounded-lg">
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                    </div>
+                    
+                    {/* Card content */}
+                    <div className="relative z-10">
+                      <ExperienceCard exp={exp} />
+                    </div>
+                  </Card>
                 </div>
               );
             })}
           </div>
 
           {/* Journey start */}
-          <div className={`flex justify-center mt-8 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '1200ms' }}>
-            <div className="relative">
+          <div className={`flex justify-center mt-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '1200ms' }}>
+            <div className="relative z-10">
               <div className="absolute -inset-2 bg-chart-2/20 rounded-full blur-lg" />
-              <div className="relative flex items-center gap-2 px-6 py-3 bg-card/80 backdrop-blur-sm rounded-full border border-border">
+              <div className="relative flex items-center gap-2 px-6 py-3 bg-card/90 backdrop-blur-sm rounded-full border border-border">
                 <div className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-chart-2 to-primary animate-pulse" />
                 <span className="text-sm font-medium text-muted-foreground">Journey Started</span>
               </div>
