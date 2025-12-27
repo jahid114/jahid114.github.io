@@ -165,48 +165,12 @@ const Experience = () => {
             <div className="absolute right-0 top-0 bottom-0 w-1 bg-gradient-to-b from-chart-2 via-primary to-chart-2 opacity-60"
                  style={{ boxShadow: '0 0 10px hsl(var(--chart-2)/0.5)' }} />
             
-            {/* Center dashed line - data flow */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 overflow-hidden">
-              <div 
-                className={`w-full h-[200%] ${isVisible ? 'animate-data-flow' : ''}`}
-                style={{
-                  background: 'repeating-linear-gradient(180deg, hsl(var(--primary)) 0px, hsl(var(--primary)) 20px, transparent 20px, transparent 40px)'
-                }}
-              />
-            </div>
-            
-            {/* Subtle binary hint - very faint */}
-            <div className="absolute inset-x-3 top-0 bottom-0 overflow-hidden opacity-[0.08]">
-              {[...Array(2)].map((_, i) => (
-                <div
-                  key={i}
-                  className={`absolute text-[6px] font-mono text-primary whitespace-nowrap ${isVisible ? 'animate-binary-stream' : ''}`}
-                  style={{
-                    left: `${25 + i * 40}%`,
-                    animationDelay: `${i * 3}s`,
-                    animationDuration: '12s'
-                  }}
-                >
-                  {Array(30).fill(0).map(() => Math.round(Math.random())).join('')}
-                </div>
-              ))}
-            </div>
-
-            {/* Single traveling data packet - subtle */}
-            {isVisible && [...Array(2)].map((_, i) => (
-              <div
-                key={i}
-                className="absolute left-1/2 -translate-x-1/2 animate-travel-packet"
-                style={{
-                  animationDelay: `${i * 4}s`,
-                }}
-              >
-                <div 
-                  className="w-2 h-2 rounded-full bg-primary/70"
-                  style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.4)' }}
-                />
-              </div>
-            ))}
+            {/* Center static dashed line */}
+            <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5"
+                 style={{
+                   background: 'repeating-linear-gradient(180deg, hsl(var(--primary)/0.6) 0px, hsl(var(--primary)/0.6) 20px, transparent 20px, transparent 40px)'
+                 }}
+            />
           </div>
 
           {/* Future destination - Rocket */}
