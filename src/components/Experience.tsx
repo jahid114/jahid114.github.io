@@ -160,12 +160,16 @@ const Experience = () => {
             {/* Glowing background path */}
             <path
               d="M 80 0 
-                 C 30 80, 130 120, 80 180
-                 C 30 240, 130 300, 80 360
-                 C 30 420, 130 480, 80 540
-                 C 30 600, 130 660, 80 720
-                 C 30 780, 130 840, 80 900
-                 C 30 960, 80 1000, 80 1000"
+                 C 20 40, 140 60, 80 100
+                 S 25 160, 85 180
+                 C 140 200, 15 250, 75 290
+                 S 130 340, 80 380
+                 C 25 420, 145 460, 85 500
+                 S 20 560, 80 600
+                 C 135 640, 30 690, 80 730
+                 S 140 790, 80 830
+                 C 25 870, 130 920, 80 960
+                 S 80 1000, 80 1000"
               fill="none"
               stroke="url(#journeyGradient)"
               strokeWidth="20"
@@ -176,20 +180,24 @@ const Experience = () => {
             {/* Main path line */}
             <path
               d="M 80 0 
-                 C 30 80, 130 120, 80 180
-                 C 30 240, 130 300, 80 360
-                 C 30 420, 130 480, 80 540
-                 C 30 600, 130 660, 80 720
-                 C 30 780, 130 840, 80 900
-                 C 30 960, 80 1000, 80 1000"
+                 C 20 40, 140 60, 80 100
+                 S 25 160, 85 180
+                 C 140 200, 15 250, 75 290
+                 S 130 340, 80 380
+                 C 25 420, 145 460, 85 500
+                 S 20 560, 80 600
+                 C 135 640, 30 690, 80 730
+                 S 140 790, 80 830
+                 C 25 870, 130 920, 80 960
+                 S 80 1000, 80 1000"
               fill="none"
               stroke="url(#journeyGradient)"
               strokeWidth="4"
               strokeLinecap="round"
               filter="url(#pathGlow)"
               className={isVisible ? '' : 'opacity-0'}
-              strokeDasharray="2000"
-              strokeDashoffset={isVisible ? "0" : "2000"}
+              strokeDasharray="2500"
+              strokeDashoffset={isVisible ? "0" : "2500"}
               style={{ transition: 'stroke-dashoffset 3s ease-out' }}
             />
             
@@ -201,15 +209,19 @@ const Experience = () => {
               className={isVisible ? '' : 'opacity-0'}
             >
               <animateMotion
-                dur="6s"
+                dur="8s"
                 repeatCount="indefinite"
                 path="M 80 0 
-                      C 30 80, 130 120, 80 180
-                      C 30 240, 130 300, 80 360
-                      C 30 420, 130 480, 80 540
-                      C 30 600, 130 660, 80 720
-                      C 30 780, 130 840, 80 900
-                      C 30 960, 80 1000, 80 1000"
+                      C 20 40, 140 60, 80 100
+                      S 25 160, 85 180
+                      C 140 200, 15 250, 75 290
+                      S 130 340, 80 380
+                      C 25 420, 145 460, 85 500
+                      S 20 560, 80 600
+                      C 135 640, 30 690, 80 730
+                      S 140 790, 80 830
+                      C 25 870, 130 920, 80 960
+                      S 80 1000, 80 1000"
               />
             </circle>
           </svg>
