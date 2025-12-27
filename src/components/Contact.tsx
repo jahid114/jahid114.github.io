@@ -24,19 +24,19 @@ const Contact = () => {
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {/* Contact Info */}
-            <div className="space-y-5">
-              <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
-                <div className="flex items-center gap-5">
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
-                    <Mail className="w-6 h-6 text-primary-foreground" />
+            <div className="space-y-4 md:space-y-5">
+              <Card className="p-4 md:p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
+                <div className="flex items-center gap-4 md:gap-5">
+                  <div className="p-3 md:p-4 rounded-xl md:rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
+                    <Mail className="w-5 h-5 md:w-6 md:h-6 text-primary-foreground" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Email</p>
                     <a
                       href="mailto:jahidctgcse@gmail.com"
-                      className="font-semibold text-foreground hover:text-primary transition-colors text-lg"
+                      className="font-semibold text-foreground hover:text-primary transition-colors text-base md:text-lg break-all"
                     >
                       jahidctgcse@gmail.com
                     </a>
@@ -44,16 +44,16 @@ const Contact = () => {
                 </div>
               </Card>
 
-              <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
-                <div className="flex items-center gap-5">
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
-                    <Phone className="w-6 h-6 text-primary-foreground" />
+              <Card className="p-4 md:p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
+                <div className="flex items-center gap-4 md:gap-5">
+                  <div className="p-3 md:p-4 rounded-xl md:rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
+                    <Phone className="w-5 h-5 md:w-6 md:h-6 text-primary-foreground" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Phone</p>
                     <a
                       href="tel:+8801935435096"
-                      className="font-semibold text-foreground hover:text-primary transition-colors text-lg"
+                      className="font-semibold text-foreground hover:text-primary transition-colors text-base md:text-lg"
                     >
                       +880 1935 435096
                     </a>
@@ -61,30 +61,30 @@ const Contact = () => {
                 </div>
               </Card>
 
-              <Card className="p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
-                <div className="flex items-center gap-5">
-                  <div className="p-4 rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
-                    <MapPin className="w-6 h-6 text-primary-foreground" />
+              <Card className="p-4 md:p-6 bg-card border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group">
+                <div className="flex items-center gap-4 md:gap-5">
+                  <div className="p-3 md:p-4 rounded-xl md:rounded-2xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
+                    <MapPin className="w-5 h-5 md:w-6 md:h-6 text-primary-foreground" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground mb-1">Location</p>
-                    <p className="font-semibold text-foreground text-lg">Chittagong, Bangladesh</p>
+                    <p className="font-semibold text-foreground text-base md:text-lg">Chittagong, Bangladesh</p>
                   </div>
                 </div>
               </Card>
             </div>
 
             {/* CTA Card */}
-            <Card className="p-8 bg-gradient-to-br from-primary/20 via-chart-2/10 to-primary/5 border-primary/30 relative overflow-hidden">
+            <Card className="p-6 md:p-8 bg-gradient-to-br from-primary/20 via-chart-2/10 to-primary/5 border-primary/30 relative overflow-hidden">
               {/* Decorative elements */}
-              <div className="absolute top-0 right-0 w-40 h-40 bg-primary/10 rounded-full blur-2xl" />
-              <div className="absolute bottom-0 left-0 w-32 h-32 bg-chart-2/10 rounded-full blur-2xl" />
+              <div className="absolute top-0 right-0 w-32 md:w-40 h-32 md:h-40 bg-primary/10 rounded-full blur-2xl" />
+              <div className="absolute bottom-0 left-0 w-24 md:w-32 h-24 md:h-32 bg-chart-2/10 rounded-full blur-2xl" />
               
               <div className="relative z-10">
-                <h3 className="text-xl font-bold text-foreground mb-4">
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-3 md:mb-4">
                   Ready to Connect?
                 </h3>
-                <p className="text-muted-foreground mb-8 leading-relaxed">
+                <p className="text-sm md:text-base text-muted-foreground mb-6 md:mb-8 leading-relaxed">
                   Whether you have a position in mind, a project to discuss, or just want to say hello, I'd love to hear from you.
                 </p>
 

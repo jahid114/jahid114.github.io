@@ -149,9 +149,9 @@ const Experience = () => {
         {/* Winding Road Journey */}
         <div className="max-w-6xl mx-auto relative">
           
-          {/* SVG Winding Road */}
+          {/* SVG Winding Road - Hidden on mobile */}
           <svg 
-            className="absolute inset-0 w-full h-full pointer-events-none" 
+            className="absolute inset-0 w-full h-full pointer-events-none hidden md:block" 
             viewBox="0 0 1000 1600" 
             preserveAspectRatio="none"
             style={{ minHeight: '100%' }}
@@ -233,6 +233,9 @@ const Experience = () => {
               </animateMotion>
             </circle>
           </svg>
+          
+          {/* Mobile vertical timeline line */}
+          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-chart-2 to-primary md:hidden" />
 
           {/* Future destination - Rocket */}
           <div className={`flex justify-center mb-12 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
@@ -247,7 +250,7 @@ const Experience = () => {
           </div>
 
           {/* Experience cards along the winding road */}
-          <div className="relative space-y-8">
+          <div className="relative space-y-6 md:space-y-8">
             {journeyExperiences.map((exp, index) => {
               const delay = 300 + index * 150;
               // Position cards alternating left/right based on the road curve
@@ -263,13 +266,16 @@ const Experience = () => {
               return (
                 <div 
                   key={index} 
-                  className={`relative flex ${pos.align} transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} py-8`}
+                  className={`relative flex justify-start md:${pos.align} transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} py-4 md:py-8 pl-10 md:pl-0`}
                   style={{ transitionDelay: `${delay}ms` }}
                 >
+                  {/* Mobile timeline dot */}
+                  <div className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card md:hidden" style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.6)' }} />
+                  
                   {/* Card with rounded design */}
                   <Card className={`
-                    relative w-[400px] md:w-[550px] lg:w-[620px] ${pos.cardPos} bg-card/95 backdrop-blur-md overflow-hidden z-10
-                    border-2 rounded-3xl
+                    relative w-full md:w-[550px] lg:w-[620px] md:${pos.cardPos} bg-card/95 backdrop-blur-md overflow-hidden z-10
+                    border-2 rounded-2xl md:rounded-3xl
                     ${exp.current 
                       ? 'border-primary/60 shadow-xl shadow-primary/15' 
                       : 'border-border/60 hover:border-primary/40'
@@ -281,13 +287,13 @@ const Experience = () => {
                     <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-chart-2 to-primary opacity-60" />
                     
                     {/* Card content */}
-                    <div className="p-6 relative z-10">
+                    <div className="p-4 md:p-6 relative z-10">
                       <ExperienceCard exp={exp} />
                     </div>
                     
-                    {/* Bottom connector dot - visual hint that this connects to road */}
+                    {/* Bottom connector dot - visual hint that this connects to road - hidden on mobile */}
                     <div 
-                      className={`absolute ${pos.align === 'justify-end' ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'} top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card`}
+                      className={`hidden md:block absolute ${pos.align === 'justify-end' ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'} top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card`}
                       style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.6)' }}
                     />
                   </Card>
@@ -393,34 +399,34 @@ const Experience = () => {
 const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
   <div className="relative">
     {exp.current && (
-      <div className="flex items-center gap-2 mb-3">
-        <span className="inline-flex items-center px-3 py-1 text-xs font-mono font-semibold text-primary bg-primary/10 rounded-md border border-primary/20">
-          <span className="w-1.5 h-1.5 rounded-full bg-primary mr-2 animate-pulse" />
+      <div className="flex items-center gap-2 mb-2 md:mb-3">
+        <span className="inline-flex items-center px-2 md:px-3 py-0.5 md:py-1 text-[10px] md:text-xs font-mono font-semibold text-primary bg-primary/10 rounded-md border border-primary/20">
+          <span className="w-1 md:w-1.5 h-1 md:h-1.5 rounded-full bg-primary mr-1.5 md:mr-2 animate-pulse" />
           ACTIVE
         </span>
       </div>
     )}
     
-    <div className="mb-4">
-      <h3 className="font-bold text-lg text-foreground group-hover:text-primary transition-colors duration-300">{exp.role}</h3>
-      <p className="text-primary font-semibold text-base">{exp.company}</p>
+    <div className="mb-3 md:mb-4">
+      <h3 className="font-bold text-base md:text-lg text-foreground group-hover:text-primary transition-colors duration-300">{exp.role}</h3>
+      <p className="text-primary font-semibold text-sm md:text-base">{exp.company}</p>
     </div>
 
-    <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground mb-4">
-      <div className="flex items-center gap-1.5 bg-muted/50 px-2 py-1 rounded-md font-mono text-xs">
-        <Calendar className="w-3.5 h-3.5 text-primary/70" />
+    <div className="flex flex-wrap items-center gap-2 md:gap-3 text-sm text-muted-foreground mb-3 md:mb-4">
+      <div className="flex items-center gap-1.5 bg-muted/50 px-2 py-1 rounded-md font-mono text-[10px] md:text-xs">
+        <Calendar className="w-3 md:w-3.5 h-3 md:h-3.5 text-primary/70" />
         <span>{exp.period}</span>
       </div>
-      <div className="flex items-center gap-1.5 bg-muted/50 px-2 py-1 rounded-md font-mono text-xs">
-        <MapPin className="w-3.5 h-3.5 text-primary/70" />
+      <div className="flex items-center gap-1.5 bg-muted/50 px-2 py-1 rounded-md font-mono text-[10px] md:text-xs">
+        <MapPin className="w-3 md:w-3.5 h-3 md:h-3.5 text-primary/70" />
         <span>{exp.location}</span>
       </div>
     </div>
 
-    <ul className="space-y-2 mb-4">
+    <ul className="space-y-2 mb-3 md:mb-4">
       {exp.highlights.slice(0, 2).map((highlight, i) => (
-        <li key={i} className="text-sm text-muted-foreground flex items-start gap-2">
-          <ArrowRight className="w-3.5 h-3.5 text-primary mt-0.5 flex-shrink-0" />
+        <li key={i} className="text-xs md:text-sm text-muted-foreground flex items-start gap-2">
+          <ArrowRight className="w-3 md:w-3.5 h-3 md:h-3.5 text-primary mt-0.5 flex-shrink-0" />
           {highlight}
         </li>
       ))}

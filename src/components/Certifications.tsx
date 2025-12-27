@@ -39,22 +39,22 @@ const Certifications = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 max-w-5xl mx-auto">
           {certifications.map((cert, index) => (
             <Card 
               key={index} 
-              className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
+              className="p-4 md:p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 rounded-xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
-                  <Award className="w-5 h-5 text-primary-foreground" />
+              <div className="flex items-center gap-2 md:gap-3 mb-3 md:mb-4">
+                <div className="p-2 md:p-3 rounded-lg md:rounded-xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
+                  <Award className="w-4 h-4 md:w-5 md:h-5 text-primary-foreground" />
                 </div>
-                <span className="text-sm font-semibold text-primary">{cert.issuer}</span>
+                <span className="text-xs md:text-sm font-semibold text-primary">{cert.issuer}</span>
               </div>
-              <h3 className="font-semibold text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
+              <h3 className="font-semibold text-base md:text-lg text-foreground mb-2 group-hover:text-primary transition-colors">
                 {cert.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">{cert.description}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{cert.description}</p>
             </Card>
           ))}
         </div>

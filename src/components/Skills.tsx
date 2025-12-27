@@ -44,24 +44,24 @@ const Skills = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
           {skillCategories.map((category, index) => (
             <Card 
               key={index} 
-              className="p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
+              className="p-4 md:p-6 bg-background/50 border-border hover:border-primary/50 transition-all duration-300 card-lift glow-border group"
             >
-              <div className="flex items-center gap-4 mb-6">
-                <div className="p-3 rounded-xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
-                  <category.icon className="w-6 h-6 text-primary-foreground" />
+              <div className="flex items-center gap-3 md:gap-4 mb-4 md:mb-6">
+                <div className="p-2 md:p-3 rounded-lg md:rounded-xl bg-gradient-to-br from-primary to-chart-2 group-hover:scale-110 transition-transform duration-300">
+                  <category.icon className="w-5 h-5 md:w-6 md:h-6 text-primary-foreground" />
                 </div>
-                <h3 className="font-semibold text-xl text-foreground">{category.title}</h3>
+                <h3 className="font-semibold text-lg md:text-xl text-foreground">{category.title}</h3>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 md:gap-2">
                 {category.skills.map((skill, i) => (
                   <span
                     key={i}
-                    className="px-4 py-2 text-sm font-medium rounded-full bg-primary/10 text-foreground border border-primary/20 hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105 transition-all duration-300 cursor-default"
+                    className="px-3 md:px-4 py-1.5 md:py-2 text-xs md:text-sm font-medium rounded-full bg-primary/10 text-foreground border border-primary/20 hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105 transition-all duration-300 cursor-default"
                   >
                     {skill}
                   </span>
