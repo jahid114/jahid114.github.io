@@ -235,7 +235,7 @@ const Experience = () => {
                 >
                   {/* Card with rounded design */}
                   <Card className={`
-                    relative w-[360px] md:w-[480px] lg:w-[520px] ${pos.cardPos} bg-card/95 backdrop-blur-md overflow-hidden z-10
+                    relative w-[400px] md:w-[550px] lg:w-[620px] ${pos.cardPos} bg-card/95 backdrop-blur-md overflow-hidden z-10
                     border-2 rounded-3xl
                     ${exp.current 
                       ? 'border-primary/60 shadow-xl shadow-primary/15' 
