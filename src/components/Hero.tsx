@@ -84,10 +84,15 @@ const Hero = () => {
                     <span className="text-foreground">{secondPart}</span>
                   </>
                 )}
-                <span 
-                  className={`inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle ${isTypingComplete ? 'animate-blink' : ''}`}
-                  style={{ animation: isTypingComplete ? 'blink 1s step-end infinite' : 'none' }}
-                />
+                {!isTypingComplete && (
+                  <span 
+                    className="inline-block w-[3px] h-[1em] bg-primary ml-1 align-middle rounded-full"
+                    style={{ 
+                      boxShadow: '0 0 8px hsl(var(--primary)), 0 0 16px hsl(var(--primary)/0.6)',
+                      animation: 'cursorPulse 0.8s ease-in-out infinite'
+                    }}
+                  />
+                )}
               </h1>
 
               {/* Role */}
@@ -165,12 +170,18 @@ const Hero = () => {
   );
 };
 
-// Add blink keyframe animation
+// Add cursor pulse keyframe animation
 const style = document.createElement('style');
 style.textContent = `
-  @keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
+  @keyframes cursorPulse {
+    0%, 100% { 
+      opacity: 1; 
+      box-shadow: 0 0 8px hsl(var(--primary)), 0 0 16px hsl(var(--primary)/0.6);
+    }
+    50% { 
+      opacity: 0.6; 
+      box-shadow: 0 0 12px hsl(var(--primary)), 0 0 24px hsl(var(--primary)/0.8);
+    }
   }
 `;
 if (!document.querySelector('[data-hero-styles]')) {
