@@ -253,20 +253,14 @@ const Experience = () => {
           <div className="relative space-y-6 md:space-y-8">
             {journeyExperiences.map((exp, index) => {
               const delay = 300 + index * 150;
-              // Position cards alternating left/right based on the road curve
-              const positions = [
-                { align: 'justify-end', cardPos: 'mr-[5%]' },   // Row 1 - right side (curve going right)
-                { align: 'justify-start', cardPos: 'ml-[5%]' }, // Row 2 - left side (curve going left)
-                { align: 'justify-end', cardPos: 'mr-[5%]' },   // Row 3 - right side
-                { align: 'justify-start', cardPos: 'ml-[5%]' }, // Row 4 - left side
-                { align: 'justify-end', cardPos: 'mr-[5%]' },   // Row 5 - right side
-              ];
-              const pos = positions[index % positions.length];
+              const isRightAligned = index % 2 === 0;
               
               return (
                 <div 
                   key={index} 
-                  className={`relative flex justify-start md:${pos.align} transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} py-4 md:py-8 pl-10 md:pl-0`}
+                  className={`relative flex justify-start transition-all duration-700 py-4 md:py-8 pl-10 md:pl-0 ${
+                    isRightAligned ? 'md:justify-end' : 'md:justify-start'
+                  } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
                   style={{ transitionDelay: `${delay}ms` }}
                 >
                   {/* Mobile timeline dot */}
@@ -274,8 +268,9 @@ const Experience = () => {
                   
                   {/* Card with rounded design */}
                   <Card className={`
-                    relative w-full md:w-[550px] lg:w-[620px] md:${pos.cardPos} bg-card/95 backdrop-blur-md overflow-hidden z-10
+                    relative w-full md:w-[550px] lg:w-[620px] bg-card/95 backdrop-blur-md overflow-hidden z-10
                     border-2 rounded-2xl md:rounded-3xl
+                    ${isRightAligned ? 'md:mr-[5%]' : 'md:ml-[5%]'}
                     ${exp.current 
                       ? 'border-primary/60 shadow-xl shadow-primary/15' 
                       : 'border-border/60 hover:border-primary/40'
@@ -293,7 +288,9 @@ const Experience = () => {
                     
                     {/* Bottom connector dot - visual hint that this connects to road - hidden on mobile */}
                     <div 
-                      className={`hidden md:block absolute ${pos.align === 'justify-end' ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'} top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card`}
+                      className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card ${
+                        isRightAligned ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'
+                      }`}
                       style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.6)' }}
                     />
                   </Card>
