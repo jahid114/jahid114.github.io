@@ -1,35 +1,34 @@
-import { Briefcase, Calendar, MapPin, ArrowRight, Rocket, Sparkles, Code, Terminal } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { useEffect, useRef, useState } from "react";
-
 const experiences = [
+  {
+    company: "Digiden IT",
+    role: "Senior Software Engineer (Consultant)",
+    period: "January 2025 – Present",
+    location: "Remote",
+    highlights: [
+      "Solution architect and project management consultant: gather client requirements and design the data and infrastructure architecture for VPS deployments",
+      "Technical lead for a team of six engineers (3 frontend, 2 backend, 1 QA): break work into sprint-sized tasks, plan sprints and own delivery",
+      "Architected the ATP Investment Platform: customer web (Next.js) and mobile (React Native) apps, an admin panel, long- and short-term investment models and a time-based profit calculation engine",
+      "Architected an e-commerce platform with administrative control for a client, a construction ERP and an internal HR platform",
+      "Built React and Spring Boot boilerplates with authentication, authorization and configuration, cutting project setup by 7-14 days",
+      "Mentor interns, review pull requests and run deployments on Linux with nginx, Docker, Coolify and Dokploy",
+    ],
+    technologies: ["Java", "Spring Boot", "Next.js", "React", "React Native", "PostgreSQL", "Docker", "MinIO", "Coolify", "Dokploy"],
+    current: true,
+  },
   {
     company: "All Generation Tech",
     role: "Software Engineer",
     period: "November 2024 – Present",
     location: "Remote",
     highlights: [
-      "Developing full-stack web applications using Unqork platform and Raw JavaScript",
-      "Designing Enterprise Solutions for Intact Insurance and American Life Insurance USA",
-      "Mentoring junior engineers and conducting knowledge transfer sessions",
-      "Integrating third-party APIs for enhanced system interoperability",
+      "Deliver enterprise solutions for two insurance clients, Intact Insurance and American National, on the Unqork platform with JavaScript and Nunjucks",
+      "American National: sole application engineer on an MVP of the client's call center application, delivered in 3 weeks; the client then signed a new 3-month contract and later extended it by 4 months",
+      "Designed the dynamic verification architecture, which adapts to any policy type, and fixed the Source of Funds and Beneficiary flows on the annuity onboarding application",
+      "Mentor client developers through weekly office hours, merge meetings and peer reviews, and support QA with requirements",
+      "Integrate third-party APIs and promote builds from Dev to QA",
+      "Completed the InsureMo training program (4 learning paths, 30+ courses)",
     ],
-    technologies: ["JavaScript", "Unqork", "Nunjucks", "Jira"],
-    current: true,
-  },
-  {
-    company: "Digiden IT",
-    role: "Software Engineer (Part Time)",
-    period: "January 2025 – Present",
-    location: "Remote",
-    highlights: [
-      "Architecting Java Spring Boot & React applications for client requirements",
-      "Built boilerplates reducing project setup time by 7-14 days",
-      "Delivered HR platform, SaaS EdTech, and ERP for construction company",
-      "Managing DevOps with Linux, Docker, and Coolify for deployments",
-    ],
-    technologies: ["Java", "Spring Boot", "React", "Docker", "MinIO", "Coolify"],
+    technologies: ["Unqork", "JavaScript", "Nunjucks", "Jira"],
     current: true,
   },
   {
@@ -38,12 +37,14 @@ const experiences = [
     period: "January 2024 – December 2024",
     location: "Dhaka, Bangladesh",
     highlights: [
-      "Developed secure, scalable backend applications for B2B fashion brands",
+      "Developed secure, scalable backends for in-house operations, B2B fashion brands and B2B suppliers",
       "Designed databases and APIs with seamless frontend integration",
-      "Worked on CRM, Inventory Management, and Trend Research Platform",
-      "Leveraged Elasticsearch for optimized search capabilities",
+      "Worked on CRM, Inventory Management, Supplier Platform and Trend Research Platform",
+      "Used Elasticsearch for search and analytics on the Trend Research Platform",
+      "Built dynamic filters with Spring Data JPA Specifications and generated email templates and reports with Thymeleaf",
+      "Took ownership of sprint delivery for backend tasks",
     ],
-    technologies: ["Java", "Spring Boot", "PostgreSQL", "ElasticSearch", "Thymeleaf"],
+    technologies: ["Java", "Spring Boot", "Spring Data JPA", "Spring Security", "PostgreSQL", "ElasticSearch", "Thymeleaf"],
     current: false,
   },
   {
@@ -52,11 +53,10 @@ const experiences = [
     period: "October 2022 – December 2022",
     location: "Chittagong, Bangladesh",
     highlights: [
-      "Supported API integration with cross-functional teams",
-      "Designed dynamic filters using Spring Data JPA Specification",
-      "Generated email templates and reports using Thymeleaf",
+      "Developed a Restaurant Management System for restaurant owners, covering both frontend and backend",
+      "Designed the backend, including database design, API design, authentication and authorization",
     ],
-    technologies: ["Java", "Spring Data JPA", "Thymeleaf", "Elasticsearch"],
+    technologies: ["React", "Express", "Node.js"],
     current: false,
   },
   {
@@ -65,387 +65,39 @@ const experiences = [
     period: "October 2021 – December 2021",
     location: "Remote",
     highlights: [
-      "Developed Restaurant Management System (frontend & backend)",
-      "Architected backend including database design and authentication",
+      "Built a Mobile to Web cross-login feature using a QR code, covering server-side logic and the browser client",
+      "Worked on REST APIs and backend-to-frontend integration, and built push notifications for a client application",
     ],
-    technologies: ["React", "Express", "Node.js"],
+    technologies: ["Node.js", "Express", "Socket.io", "WebRTC"],
     current: false,
   },
 ];
 
-const Experience = () => {
-  const journeyExperiences = experiences;
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section id="experience" className="py-24 bg-background relative overflow-hidden" ref={sectionRef}>
-      {/* Futuristic grid background */}
-      <div className="absolute inset-0 opacity-[0.03]">
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              linear-gradient(hsl(var(--primary)) 1px, transparent 1px),
-              linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)
-            `,
-            backgroundSize: '50px 50px'
-          }}
-        />
-      </div>
-
-      {/* Animated background gradients */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/8 rounded-full blur-[100px] animate-pulse" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-chart-2/8 rounded-full blur-[100px] animate-pulse" style={{ animationDelay: '1s' }} />
-      
-      {/* Floating code particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {['<>', '/>', '{}', '[]', '()', '=>', '&&', '||'].map((symbol, i) => (
-          <div
-            key={i}
-            className="absolute text-primary/20 font-mono text-sm animate-float-code"
-            style={{
-              left: `${10 + i * 12}%`,
-              top: `${15 + (i % 4) * 20}%`,
-              animationDelay: `${i * 0.7}s`,
-              animationDuration: `${4 + i * 0.3}s`,
-            }}
-          >
-            {symbol}
-          </div>
-        ))}
-      </div>
-      
-      <div className="container mx-auto px-4 relative z-10">
-        <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <span className="text-primary font-medium uppercase tracking-wider text-sm mb-2 block">
-            Experience
-          </span>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground">
-            Professional <span className="gradient-text">Journey</span>
-          </h2>
-          <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-            A path of continuous growth and learning
+const Experience = () => (
+  <section id="experience" className="py-16 lg:py-20 border-t border-border">
+    <h2 className="text-3xl font-semibold">Experience</h2>
+    <p className="mt-2 max-w-[62ch] text-muted-foreground">A path of continuous growth and learning</p>
+    <ol className="mt-10 ml-1.5 border-l border-border">
+      {experiences.map((job) => (
+        <li key={job.company + job.period} className="relative pl-8 pb-12 last:pb-0">
+          <span
+            className={`absolute -left-[5px] top-2.5 h-[9px] w-[9px] rounded-full ${job.current ? "bg-primary" : "bg-border"}`}
+            aria-hidden
+          />
+          <h3 className="text-xl font-semibold">{job.company}</h3>
+          <p className="font-sans text-sm text-muted-foreground">
+            {job.role}, {job.period}, {job.location}
           </p>
-        </div>
-
-        {/* Winding Road Journey */}
-        <div className="max-w-6xl mx-auto relative">
-          
-          {/* SVG Winding Road - Hidden on mobile */}
-          <svg 
-            className="absolute inset-0 w-full h-full pointer-events-none hidden md:block" 
-            viewBox="0 0 1000 1600" 
-            preserveAspectRatio="none"
-            style={{ minHeight: '100%' }}
-          >
-            <defs>
-              <filter id="roadGlow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
-                <feMerge>
-                  <feMergeNode in="coloredBlur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-              <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
-                <feGaussianBlur stdDeviation="6" result="coloredBlur"/>
-                <feMerge>
-                  <feMergeNode in="coloredBlur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
-              {/* Define the path for animation */}
-              <path
-                id="roadPath"
-                d="M 500 0 
-                   L 500 60
-                   Q 500 100, 600 100
-                   L 720 100
-                   Q 750 100, 750 140
-                   L 750 300
-                   Q 750 340, 720 340
-                   L 280 340
-                   Q 250 340, 250 380
-                   L 250 540
-                   Q 250 580, 280 580
-                   L 720 580
-                   Q 750 580, 750 620
-                   L 750 780
-                   Q 750 820, 720 820
-                   L 280 820
-                   Q 250 820, 250 860
-                   L 250 1020
-                   Q 250 1060, 280 1060
-                   L 720 1060
-                   Q 750 1060, 750 1100
-                   L 750 1260
-                   Q 750 1300, 720 1300
-                   L 500 1300
-                   L 500 1600"
-                fill="none"
-              />
-            </defs>
-            {/* Single green line with glow */}
-            <use 
-              href="#roadPath" 
-              stroke="hsl(var(--primary))"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#roadGlow)"
-            />
-            {/* Traveling dot */}
-            <circle r="8" fill="hsl(var(--primary))" filter="url(#dotGlow)">
-              <animateMotion
-                dur="8s"
-                repeatCount="indefinite"
-                rotate="auto"
-              >
-                <mpath href="#roadPath" />
-              </animateMotion>
-            </circle>
-            {/* Second traveling dot with delay */}
-            <circle r="5" fill="hsl(var(--chart-2))" filter="url(#dotGlow)" opacity="0.8">
-              <animateMotion
-                dur="8s"
-                repeatCount="indefinite"
-                rotate="auto"
-                begin="4s"
-              >
-                <mpath href="#roadPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-          
-          {/* Mobile vertical timeline line */}
-          <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-chart-2 to-primary md:hidden" />
-
-          {/* Future destination - Rocket */}
-          <div className={`flex justify-center mb-12 transition-all duration-700 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10'}`}>
-            <div className="relative group z-10">
-              <div className="absolute -inset-6 bg-gradient-to-br from-primary/20 via-chart-2/10 to-transparent rounded-full blur-xl animate-pulse opacity-75" />
-              <div className="relative flex items-center gap-3 px-6 py-3 bg-card/95 backdrop-blur-md border-2 border-primary/40 rounded-full shadow-lg shadow-primary/10 group-hover:border-primary/60 transition-all duration-300">
-                <Rocket className="w-5 h-5 text-primary" />
-                <span className="text-sm font-semibold text-foreground font-mono">Future Goals</span>
-                <Sparkles className="w-4 h-4 text-chart-2 animate-pulse" />
-              </div>
-            </div>
-          </div>
-
-          {/* Experience cards along the winding road */}
-          <div className="relative space-y-6 md:space-y-8">
-            {journeyExperiences.map((exp, index) => {
-              const delay = 300 + index * 150;
-              const isRightAligned = index % 2 === 0;
-              
-              return (
-                <div 
-                  key={index} 
-                  className={`relative flex justify-start transition-all duration-700 py-4 md:py-8 pl-10 md:pl-0 ${
-                    isRightAligned ? 'md:justify-end' : 'md:justify-start'
-                  } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-                  style={{ transitionDelay: `${delay}ms` }}
-                >
-                  {/* Mobile timeline dot */}
-                  <div className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card md:hidden" style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.6)' }} />
-                  
-                  {/* Card with rounded design */}
-                  <Card className={`
-                    relative w-full md:w-[550px] lg:w-[620px] bg-card/95 backdrop-blur-md overflow-hidden z-10
-                    border-2 rounded-2xl md:rounded-3xl
-                    ${isRightAligned ? 'md:mr-[5%]' : 'md:ml-[5%]'}
-                    ${exp.current 
-                      ? 'border-primary/60 shadow-xl shadow-primary/15' 
-                      : 'border-border/60 hover:border-primary/40'
-                    }
-                    transition-all duration-500 hover:scale-[1.02] hover:shadow-xl hover:shadow-primary/10
-                    group
-                  `}>
-                    {/* Top accent bar */}
-                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary via-chart-2 to-primary opacity-60" />
-                    
-                    {/* Card content */}
-                    <div className="p-4 md:p-6 relative z-10">
-                      <ExperienceCard exp={exp} />
-                    </div>
-                    
-                    {/* Bottom connector dot - visual hint that this connects to road - hidden on mobile */}
-                    <div 
-                      className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-primary border-2 border-card ${
-                        isRightAligned ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2'
-                      }`}
-                      style={{ boxShadow: '0 0 8px hsl(var(--primary)/0.6)' }}
-                    />
-                  </Card>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Journey start - Origin point */}
-          <div className={`flex justify-center mt-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`} style={{ transitionDelay: '1200ms' }}>
-            <div className="relative z-10">
-              <div className="absolute -inset-4 bg-chart-2/15 rounded-full blur-xl" />
-              <div className="relative flex items-center gap-3 px-6 py-3 bg-card/95 backdrop-blur-md rounded-full border-2 border-chart-2/40">
-                <Terminal className="w-4 h-4 text-chart-2" />
-                <span className="text-sm font-mono text-muted-foreground">
-                  Journey's Start
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Custom animation styles */}
-      <style>{`
-        @keyframes float-code {
-          0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.2; }
-          50% { transform: translateY(-30px) rotate(5deg); opacity: 0.4; }
-        }
-        .animate-float-code {
-          animation: float-code 5s ease-in-out infinite;
-        }
-        
-        @keyframes data-flow {
-          0% { transform: translateY(0); }
-          100% { transform: translateY(-50%); }
-        }
-        .animate-data-flow {
-          animation: data-flow 3s linear infinite;
-        }
-        
-        @keyframes binary-stream {
-          0% { transform: translateY(-100%); }
-          100% { transform: translateY(100vh); }
-        }
-        .animate-binary-stream {
-          animation: binary-stream 10s linear infinite;
-        }
-        
-        @keyframes travel-packet {
-          0% { top: 100%; opacity: 0; }
-          10% { opacity: 1; }
-          90% { opacity: 1; }
-          100% { top: 0%; opacity: 0; }
-        }
-        .animate-travel-packet {
-          animation: travel-packet 5s ease-in-out infinite;
-        }
-        
-        @keyframes blink-cursor {
-          0%, 50% { opacity: 1; }
-          51%, 100% { opacity: 0; }
-        }
-        .animate-blink-cursor {
-          animation: blink-cursor 1s step-end infinite;
-        }
-        
-        @keyframes code-float {
-          0% { top: 100%; opacity: 0; transform: translateX(0); }
-          10% { opacity: 0.5; }
-          50% { transform: translateX(10px); }
-          90% { opacity: 0.5; }
-          100% { top: -5%; opacity: 0; transform: translateX(-5px); }
-        }
-        .animate-code-float {
-          animation: code-float 7s ease-in-out infinite;
-        }
-        
-        @keyframes symbol-drift {
-          0% { top: 100%; opacity: 0; transform: rotate(0deg) scale(0.8); }
-          20% { opacity: 0.4; }
-          50% { transform: rotate(180deg) scale(1.2); }
-          80% { opacity: 0.4; }
-          100% { top: -10%; opacity: 0; transform: rotate(360deg) scale(0.8); }
-        }
-        .animate-symbol-drift {
-          animation: symbol-drift 8s ease-in-out infinite;
-        }
-        
-        @keyframes hex-float {
-          0%, 100% { transform: translateX(-50%) translateY(0) rotate(45deg); opacity: 0.3; }
-          50% { transform: translateX(-50%) translateY(-15px) rotate(45deg); opacity: 0.6; }
-        }
-        .animate-hex-float {
-          animation: hex-float 3s ease-in-out infinite;
-        }
-      `}</style>
-    </section>
-  );
-};
-
-// Experience card component
-const ExperienceCard = ({ exp }: { exp: typeof experiences[0] }) => (
-  <div className="relative">
-    {exp.current && (
-      <div className="flex items-center gap-2 mb-2 md:mb-3">
-        <span className="inline-flex items-center px-2 md:px-3 py-0.5 md:py-1 text-[10px] md:text-xs font-mono font-semibold text-primary bg-primary/10 rounded-md border border-primary/20">
-          <span className="w-1 md:w-1.5 h-1 md:h-1.5 rounded-full bg-primary mr-1.5 md:mr-2 animate-pulse" />
-          ACTIVE
-        </span>
-      </div>
-    )}
-    
-    <div className="mb-3 md:mb-4">
-      <h3 className="font-bold text-base md:text-lg text-foreground group-hover:text-primary transition-colors duration-300">{exp.role}</h3>
-      <p className="text-primary font-semibold text-sm md:text-base">{exp.company}</p>
-    </div>
-
-    <div className="flex flex-wrap items-center gap-2 md:gap-3 text-sm text-muted-foreground mb-3 md:mb-4">
-      <div className="flex items-center gap-1.5 bg-muted/50 px-2 py-1 rounded-md font-mono text-[10px] md:text-xs">
-        <Calendar className="w-3 md:w-3.5 h-3 md:h-3.5 text-primary/70" />
-        <span>{exp.period}</span>
-      </div>
-      <div className="flex items-center gap-1.5 bg-muted/50 px-2 py-1 rounded-md font-mono text-[10px] md:text-xs">
-        <MapPin className="w-3 md:w-3.5 h-3 md:h-3.5 text-primary/70" />
-        <span>{exp.location}</span>
-      </div>
-    </div>
-
-    <ul className="space-y-2 mb-3 md:mb-4">
-      {exp.highlights.slice(0, 2).map((highlight, i) => (
-        <li key={i} className="text-xs md:text-sm text-muted-foreground flex items-start gap-2">
-          <ArrowRight className="w-3 md:w-3.5 h-3 md:h-3.5 text-primary mt-0.5 flex-shrink-0" />
-          {highlight}
+          <ul className="mt-3 max-w-[62ch] list-disc pl-5 space-y-1.5 marker:text-muted-foreground">
+            {job.highlights.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="mt-3 font-sans text-sm text-muted-foreground">{job.technologies.join(", ")}</p>
         </li>
       ))}
-    </ul>
-
-    <div className="flex flex-wrap gap-2 pt-4 border-t border-border/50">
-      {exp.technologies.slice(0, 5).map((tech, i) => (
-        <Badge 
-          key={i} 
-          variant="secondary" 
-          className="text-xs px-2.5 py-1 bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 hover:scale-105 transition-all duration-200 font-mono"
-        >
-          {tech}
-        </Badge>
-      ))}
-      {exp.technologies.length > 5 && (
-        <Badge variant="secondary" className="text-xs px-2.5 py-1 bg-muted text-muted-foreground border-0 font-mono">
-          +{exp.technologies.length - 5}
-        </Badge>
-      )}
-    </div>
-  </div>
+    </ol>
+  </section>
 );
 
 export default Experience;
