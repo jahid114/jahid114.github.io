@@ -1,40 +1,78 @@
-@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Palette: paper, ink and one signal color (ultramarine). All colors are HSL for shadcn. */
+/*
+  Palette: deep navy ink and an amber signal, in light and dark.
+  All colors are HSL for shadcn. --primary is the amber FILL (buttons, markers).
+  --signal is amber used as TEXT: darker in light mode so it keeps 4.5:1 contrast.
+*/
 @layer base {
   :root {
-    --background: 216 24% 96%;
-    --foreground: 218 27% 12%;
+    --background: 228 33% 97%;
+    --foreground: 224 45% 9%;
 
-    --card: 216 30% 98%;
-    --card-foreground: 218 27% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 45% 9%;
 
-    --popover: 216 30% 99%;
-    --popover-foreground: 218 27% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 45% 9%;
 
-    --primary: 232 67% 49%;
-    --primary-foreground: 216 30% 98%;
+    --primary: 39 88% 61%;
+    --primary-foreground: 40 70% 6%;
 
-    --secondary: 218 30% 92%;
-    --secondary-foreground: 218 27% 12%;
+    --secondary: 228 30% 93%;
+    --secondary-foreground: 224 45% 9%;
 
-    --muted: 218 30% 92%;
-    --muted-foreground: 217 14% 36%;
+    --muted: 228 30% 94%;
+    --muted-foreground: 223 22% 36%;
 
-    --accent: 218 30% 92%;
-    --accent-foreground: 218 27% 12%;
+    --accent: 228 30% 93%;
+    --accent-foreground: 224 45% 9%;
 
     --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 217 20% 83%;
-    --input: 217 20% 83%;
-    --ring: 232 67% 49%;
+    --border: 226 25% 88%;
+    --input: 226 25% 88%;
+    --ring: 39 100% 28%;
+    --signal: 39 100% 28%;
 
-    --radius: 0.25rem;
+    --radius: 0.75rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 225 44% 8%;
+    --foreground: 222 60% 95%;
+
+    --card: 225 38% 11%;
+    --card-foreground: 222 60% 95%;
+
+    --popover: 225 38% 12%;
+    --popover-foreground: 222 60% 95%;
+
+    --primary: 39 88% 61%;
+    --primary-foreground: 40 70% 6%;
+
+    --secondary: 225 33% 15%;
+    --secondary-foreground: 222 60% 95%;
+
+    --muted: 225 33% 15%;
+    --muted-foreground: 222 24% 68%;
+
+    --accent: 225 33% 16%;
+    --accent-foreground: 222 60% 95%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 225 28% 19%;
+    --input: 225 28% 19%;
+    --ring: 39 88% 61%;
+    --signal: 39 88% 61%;
+
+    color-scheme: dark;
   }
 
   * {
@@ -43,47 +81,87 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-background text-foreground font-serif text-[1.0625rem] leading-[1.7];
+    @apply bg-background text-foreground font-sans antialiased text-base leading-relaxed;
   }
 
-  h1, h2, h3, h4 {
-    @apply font-sans tracking-tight;
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
   }
 
   :focus-visible {
-    @apply outline outline-2 outline-offset-2 outline-primary;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* The hero diagram draws once on load: each path animates its own length (pathLength=1). */
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
+@layer components {
+  /* One surface treatment: hairline border, a faint top highlight, a soft lift. */
+  .panel {
+    @apply rounded-2xl border border-border bg-card;
+    box-shadow:
+      inset 0 1px 0 hsl(var(--foreground) / 0.05),
+      0 24px 48px -28px hsl(var(--foreground) / 0.35);
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border bg-muted/60 px-3 py-1 text-sm text-foreground/90;
+  }
+
+  /* Blueprint grid behind the hero, faded out toward the edges. */
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.7) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 0%, #000 25%, transparent 75%);
+  }
+
+  /* Keyboard focus on the SVG system map nodes. */
+  .map-node {
+    cursor: pointer;
+    outline: none;
+  }
+  .map-node:focus-visible rect {
+    stroke: hsl(var(--ring));
+    stroke-width: 2px;
+  }
 }
 
-@keyframes appear {
-  to { opacity: 1; }
+/* The system map draws its request path once on load: each path animates its own length (pathLength=1). */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .trace {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: draw 0.8s ease-in-out forwards;
-}
-
-.trace-end {
-  opacity: 0;
-  animation: appear 0.2s linear forwards;
+  animation: draw 0.6s ease-in-out forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trace { animation: none; stroke-dashoffset: 0; }
-  .trace-end { animation: none; opacity: 1; }
+  .trace {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

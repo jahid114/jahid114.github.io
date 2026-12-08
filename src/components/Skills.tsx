@@ -1,3 +1,5 @@
+import Section from "@/components/Section";
+
 const skillCategories = [
   {
     title: "Backend",
@@ -32,14 +34,8 @@ const skillCategories = [
   },
   {
     title: "Data & Storage",
-    skills: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "ElasticSearch",
-      "MinIO",
-      "Redis (caching, user data in an HR platform, proofs of concept)",
-    ],
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "ElasticSearch", "MinIO", "Redis"],
+    note: "Redis: caching, user data in an HR platform, and proofs of concept.",
   },
   {
     title: "Infrastructure & Delivery",
@@ -64,20 +60,29 @@ const skillCategories = [
 ];
 
 const Skills = () => (
-  <section id="skills" className="py-16 lg:py-20 border-t border-border">
-    <h2 className="text-3xl font-semibold">Skills</h2>
-    <p className="mt-2 max-w-[62ch] text-muted-foreground">
-      Continuously expanding my skill set with focus on System Design and DevOps practices
-    </p>
-    <dl className="mt-10 border-t border-border">
+  <Section
+    id="skills"
+    title="Skills"
+    description="Continuously expanding my skill set with focus on System Design and DevOps practices"
+  >
+    <dl className="border-t border-border">
       {skillCategories.map((category) => (
-        <div key={category.title} className="py-5 last:border-b-0 border-b border-border sm:grid sm:grid-cols-[12rem_1fr] sm:gap-6">
-          <dt className="font-sans font-semibold">{category.title}</dt>
-          <dd className="mt-1 sm:mt-0">{category.skills.join(", ")}</dd>
+        <div key={category.title} className="gap-x-12 border-b border-border py-7 md:grid md:grid-cols-[13rem_1fr]">
+          <dt className="font-display text-lg font-semibold">{category.title}</dt>
+          <dd className="mt-3 md:mt-0">
+            <ul className="flex flex-wrap gap-2">
+              {category.skills.map((skill) => (
+                <li key={skill} className="chip">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+            {category.note && <p className="mt-3 text-sm text-muted-foreground">{category.note}</p>}
+          </dd>
         </div>
       ))}
     </dl>
-  </section>
+  </Section>
 );
 
 export default Skills;

@@ -1,3 +1,6 @@
+import { ChevronDown } from "lucide-react";
+import Section from "@/components/Section";
+
 const experiences = [
   {
     company: "Digiden IT",
@@ -73,31 +76,67 @@ const experiences = [
   },
 ];
 
+type Job = (typeof experiences)[number];
+
+const JobRow = ({ job }: { job: Job }) => (
+  <li className="grid gap-x-12 gap-y-5 border-t border-border py-10 md:grid-cols-[13rem_1fr]">
+    <div className="text-sm text-muted-foreground">
+      <p className="font-medium text-foreground">{job.period}</p>
+      <p className="mt-1">{job.location}</p>
+      {job.current && (
+        <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground">
+          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
+          Current
+        </p>
+      )}
+    </div>
+    <div>
+      <h3 className="font-display text-2xl font-semibold">{job.company}</h3>
+      <p className="text-muted-foreground">{job.role}</p>
+      <ul className="mt-5 max-w-[68ch] space-y-2.5">
+        {job.highlights.map((item) => (
+          <li
+            key={item}
+            className="relative pl-5 text-foreground/90 text-pretty before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-primary"
+          >
+            {item}
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-6 flex flex-wrap gap-2">
+        {job.technologies.map((tech) => (
+          <li key={tech} className="chip">
+            {tech}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </li>
+);
+
+const recent = experiences.slice(0, 3);
+const earlier = experiences.slice(3);
+
 const Experience = () => (
-  <section id="experience" className="py-16 lg:py-20 border-t border-border">
-    <h2 className="text-3xl font-semibold">Experience</h2>
-    <p className="mt-2 max-w-[62ch] text-muted-foreground">A path of continuous growth and learning</p>
-    <ol className="mt-10 ml-1.5 border-l border-border">
-      {experiences.map((job) => (
-        <li key={job.company + job.period} className="relative pl-8 pb-12 last:pb-0">
-          <span
-            className={`absolute -left-[5px] top-2.5 h-[9px] w-[9px] rounded-full ${job.current ? "bg-primary" : "bg-border"}`}
-            aria-hidden
-          />
-          <h3 className="text-xl font-semibold">{job.company}</h3>
-          <p className="font-sans text-sm text-muted-foreground">
-            {job.role}, {job.period}, {job.location}
-          </p>
-          <ul className="mt-3 max-w-[62ch] list-disc pl-5 space-y-1.5 marker:text-muted-foreground">
-            {job.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="mt-3 font-sans text-sm text-muted-foreground">{job.technologies.join(", ")}</p>
-        </li>
+  <Section id="experience" title="Experience" description="A path of continuous growth and learning">
+    <ol className="border-b border-border">
+      {recent.map((job) => (
+        <JobRow key={job.company + job.period} job={job} />
       ))}
     </ol>
-  </section>
+
+    <details className="group">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 py-4 font-medium text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+        <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" aria-hidden />
+        Earlier roles ({earlier.length})
+      </summary>
+      <ol className="border-b border-border">
+        {earlier.map((job) => (
+          <JobRow key={job.company + job.period} job={job} />
+        ))}
+      </ol>
+    </details>
+  </Section>
 );
 
 export default Experience;

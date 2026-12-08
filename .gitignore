@@ -25,3 +25,6 @@ dist-ssr
 
 # Private planning notes (repo is public)
 PORTFOLIO_PLAN.md
+
+# Local Claude files and skills (not committed)
+.claude/

@@ -1,68 +1,56 @@
-// The ATP Investment Platform shape: web and mobile clients, one Spring Boot API (behind nginx), PostgreSQL and MinIO.
-// The paths draw once on load, then stay still.
-const Node = ({ x, y, w, name, role }: { x: number; y: number; w: number; name: string; role: string }) => (
-  <g>
-    <rect x={x} y={y} width={w} height={64} rx={2} className="fill-card stroke-foreground" strokeWidth={1} />
-    <text x={x + 14} y={y + 28} className="fill-foreground font-sans" fontSize={16} fontWeight={600}>
-      {name}
-    </text>
-    <text x={x + 14} y={y + 48} className="fill-muted-foreground font-sans" fontSize={13}>
-      {role}
-    </text>
-  </g>
-);
-
-const rules = ["M120 62H155V142H190", "M120 222H155V142", "M320 142H355V62H390", "M355 142V222H390"];
-const delays = ["0s", "0.5s", "1.1s", "1.6s"];
+import { Button } from "@/components/ui/button";
+import SystemMap from "@/components/SystemMap";
+import profilePhoto from "@/assets/profile-photo.png";
+import { site } from "@/lib/site";
 
 const Hero = () => (
-  <section id="hero" className="pt-14 pb-16 lg:pt-24 lg:pb-20">
-    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05]">MD Zanea Alam Jahid</h1>
-    <p className="mt-3 font-sans text-xl text-primary font-medium">Senior Software Engineer</p>
+  <section id="hero" className="relative isolate overflow-hidden pb-20 pt-32 lg:pb-28 lg:pt-40">
+    <div className="bg-grid absolute inset-x-0 top-0 -z-10 h-[36rem]" aria-hidden />
 
-    <p className="mt-8 max-w-[62ch]">
-      I design and lead the delivery of business systems: investment, ERP and e-commerce platforms built mainly on
-      Spring Boot and React, and deployed on infrastructure I run myself. I work as a solution architect and
-      technical lead on consulting projects.
-    </p>
-    <p className="mt-4 max-w-[62ch] text-muted-foreground">
-      4 years of experience across 5 companies, on employer, consulting and solo projects.
-    </p>
+    <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:px-8">
+      <div>
+        <div className="flex items-center gap-3">
+          <img
+            src={profilePhoto}
+            alt=""
+            className="h-12 w-12 rounded-full border border-border bg-muted object-cover object-top"
+          />
+          <div>
+            <p className="font-medium leading-tight">{site.name}</p>
+            <p className="text-sm text-muted-foreground">{site.location}</p>
+          </div>
+        </div>
 
-    <p className="mt-8 font-sans flex gap-6">
-      <a href="#contact" className="font-semibold text-primary underline underline-offset-4">Let's connect</a>
-      <a href="#work" className="underline underline-offset-4 hover:text-primary">View selected work</a>
-    </p>
+        <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm">
+          <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
+          Open to senior engineering roles
+        </p>
 
-    <svg
-      viewBox="0 0 520 262"
-      role="img"
-      aria-label="Architecture sketch: Next.js and React Native clients call a Spring Boot API behind nginx, which uses PostgreSQL and MinIO."
-      className="mt-14 w-full max-w-xl h-auto"
-    >
-      {rules.map((d) => (
-        <path key={d} d={d} fill="none" className="stroke-border" strokeWidth={2} />
-      ))}
-      {rules.map((d, i) => (
-        <path
-          key={d}
-          d={d}
-          pathLength={1}
-          fill="none"
-          className="trace stroke-primary"
-          strokeWidth={2}
-          style={{ animationDelay: delays[i] }}
-        />
-      ))}
-      <circle cx={390} cy={62} r={4} className="trace-end fill-primary" style={{ animationDelay: "1.9s" }} />
-      <circle cx={390} cy={222} r={4} className="trace-end fill-primary" style={{ animationDelay: "2.4s" }} />
+        <h1 className="mt-7 text-balance font-display text-5xl font-semibold leading-[0.98] sm:text-6xl lg:text-7xl">
+          Senior Software Engineer
+        </h1>
 
-      <Node x={0} y={30} w={120} name="Next.js" role="web app" />
-      <Node x={0} y={190} w={120} name="React Native" role="mobile app" />
-      <Node x={190} y={110} w={130} name="Spring Boot" role="API, behind nginx" />
-      <Node x={390} y={30} w={130} name="PostgreSQL" role="data" />
-      <Node x={390} y={190} w={130} name="MinIO" role="file storage" />
-    </svg>
+        <p className="mt-6 max-w-[52ch] text-lg text-muted-foreground text-pretty">
+          I design and lead the delivery of business systems: investment, ERP and e-commerce platforms built mainly
+          on Spring Boot and React, and deployed on infrastructure I run myself. I work as a solution architect and
+          technical lead on consulting projects.
+        </p>
+        <p className="mt-4 max-w-[52ch] text-muted-foreground text-pretty">
+          4 years of experience across 5 companies, on employer, consulting and solo projects.
+        </p>
+
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Button asChild size="lg" className="rounded-full px-7">
+            <a href="#contact">Let's connect</a>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="rounded-full px-7">
+            <a href="#work">View selected work</a>
+          </Button>
+        </div>
+      </div>
+
+      <SystemMap />
+    </div>
   </section>
 );
 

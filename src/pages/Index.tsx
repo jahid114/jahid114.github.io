@@ -33,22 +33,18 @@ const Index = () => {
         <link rel="canonical" href="https://jahid.dev" />
       </Helmet>
 
-      <div className="lg:grid lg:grid-cols-[17rem_1fr] min-h-screen">
-        <Navbar />
-        <main className="min-w-0">
-          <div className="max-w-3xl px-6 lg:px-14">
-            <Hero />
-            <CaseStudies />
-            <Experience />
-            <Skills />
-            <Projects />
-            <Certifications />
-            <About />
-            <Contact />
-            <Footer />
-          </div>
-        </main>
-      </div>
+      <Navbar />
+      <main>
+        <Hero />
+        <CaseStudies />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Certifications />
+        <About />
+        <Contact />
+      </main>
+      <Footer />
 
     </>
   );
