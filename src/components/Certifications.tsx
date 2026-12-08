@@ -1,3 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
+import Section from "@/components/Section";
+
 const education = [
   {
     title: "B.Sc. in Computer Science & Engineering",
@@ -45,46 +48,64 @@ const certifications = [
 ];
 
 const Certifications = () => (
-  <section id="education" className="py-16 lg:py-20 border-t border-border">
-    <h2 className="text-3xl font-semibold">Education & certifications</h2>
-    <p className="mt-2 max-w-[62ch] text-muted-foreground">Committed to staying current with industry best practices</p>
+  <Section id="education" title="Education & certifications" description="Committed to staying current with industry best practices">
+    <div className="grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <h3 className="font-display text-lg font-semibold">Education</h3>
+        <ul className="mt-4 border-t border-border">
+          {education.map((item) => (
+            <li key={item.title} className="border-b border-border py-6">
+              <p className="font-display text-xl font-semibold text-balance">{item.title}</p>
+              <p className="mt-1 text-muted-foreground">{item.institution}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {item.period}, {item.grade}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-    <h3 className="mt-10 text-lg font-semibold">Education</h3>
-    <ul className="mt-3 border-t border-border">
-      {education.map((item) => (
-        <li key={item.title} className="py-6 last:border-b-0 border-b border-border">
-          <h4 className="text-xl font-semibold font-sans tracking-tight">{item.title}</h4>
-          <p className="font-sans text-sm text-muted-foreground">
-            {item.institution}, {item.period}, {item.grade}
-          </p>
-        </li>
-      ))}
-    </ul>
-
-    <h3 className="mt-10 text-lg font-semibold">Certifications and training</h3>
-    <ul className="mt-3 border-t border-border">
-      {certifications.map((cert) => (
-        <li key={cert.title} className="py-6 last:border-b-0 border-b border-border">
-          <h4 className="text-lg font-semibold font-sans tracking-tight">
-            {cert.link ? (
-              <a
-                href={cert.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary underline-offset-4 hover:underline"
-              >
-                {cert.title}
-              </a>
-            ) : (
-              cert.title
-            )}
-          </h4>
-          <p className="font-sans text-sm text-muted-foreground">{cert.issuer}</p>
-          <p className="mt-2 max-w-[62ch]">{cert.description}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
+      <div>
+        <h3 className="font-display text-lg font-semibold">Certifications and training</h3>
+        <ul className="mt-4 border-t border-border">
+          {certifications.map((cert) => {
+            const body = (
+              <>
+                <span className="flex items-start justify-between gap-4">
+                  <span className="font-display text-lg font-semibold text-balance">{cert.title}</span>
+                  {cert.link && (
+                    <ArrowUpRight
+                      className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-signal"
+                      aria-hidden
+                    />
+                  )}
+                </span>
+                <span className="mt-1 block text-sm text-muted-foreground">{cert.issuer}</span>
+                <span className="mt-2 block max-w-[62ch] text-muted-foreground text-pretty">{cert.description}</span>
+              </>
+            );
+            return (
+              <li key={cert.title} className="border-b border-border">
+                {cert.link ? (
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group block py-6 transition-colors hover:bg-muted/50 md:-mx-4 md:px-4"
+                  >
+                    {body}
+                    <span className="sr-only"> (opens certificate)</span>
+                  </a>
+                ) : (
+                  <div className="py-6 md:-mx-4 md:px-4">{body}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  </Section>
 );
 
 export default Certifications;
